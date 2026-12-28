@@ -27,7 +27,8 @@ runbook-skills/
 │   └── progress.md           # Milestones, active tasks, and release checklist
 ├── skills/
 │   └── design/
-│       └── orrerykit-ui-design/
+│       ├── orrerykit-ui-design/
+│       └── do-and-dos-desain/
 ├── scripts/                  # Dependency-free skill validator and tests
 ├── .github/workflows/        # CI validation and GitHub Pages deployment
 └── archive/                  # Git-ignored local archive of retired skills

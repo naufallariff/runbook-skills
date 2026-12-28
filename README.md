@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1d1d1f?style=flat-square" alt="License: MIT" /></a>
-  <a href="#active-skill"><img src="https://img.shields.io/badge/Active_Skill-1-0071e3?style=flat-square" alt="Active Skill: 1" /></a>
+  <a href="#active-skills"><img src="https://img.shields.io/badge/Active_Skills-2-3a86ff?style=flat-square" alt="Active Skills: 2" /></a>
   <a href="https://agensi.io/creators/naufalarif"><img src="https://img.shields.io/badge/Skills_Store-Agensi.io-ff375f?style=flat-square" alt="Skills Catalog on Agensi.io" /></a>
   <a href="https://github.com/naufallariff/runbook-skills/actions/workflows/validate-skills.yml"><img src="https://img.shields.io/github/actions/workflow/status/naufallariff/runbook-skills/validate-skills.yml?branch=main&label=CI&style=flat-square" alt="CI" /></a>
   <a href="https://agentskills.io/specification"><img src="https://img.shields.io/badge/Standard-Agent_Skills-6e6e73?style=flat-square" alt="Agent Skills Standard" /></a>
@@ -52,7 +52,8 @@ runbook-skills/
 │   └── progress.md                   # Milestones, current status, and release checklist
 ├── skills/
 │   └── design/
-│       └── orrerykit-ui-design/      # Active reusable UI design skill
+│       ├── orrerykit-ui-design/      # Reusable UI design & motion skill
+│       └── do-and-dos-desain/        # Core UI/UX do-and-don'ts design rules
 ├── scripts/
 │   ├── validate-skills.mjs           # Dependency-free repository & skill validator
 │   └── validate-skills.test.mjs      # Validator test suite
@@ -64,40 +65,76 @@ runbook-skills/
 
 ---
 
-## Active Skill
+## Active Skills
 
 | Domain | Skill | Purpose |
 |---|---|---|
 | **design** | [`orrerykit-ui-design`](skills/design/orrerykit-ui-design/SKILL.md) | Design and build distinctive websites, landing pages, shops, dashboards, and interactive products with structured discovery, art direction, responsive composition, and motion choreography. |
+| **design** | [`do-and-dos-desain`](skills/design/do-and-dos-desain/SKILL.md) | Core UI/UX design guardrails: concise visual-first layouts, zero native scrollbars or controls, no decorative pills/eyebrows, precision bento ratios, and reading-pattern hierarchy. |
 
 > Legacy skills from v1.0 are preserved locally inside `archive/` and excluded from version control via `.gitignore`.
 
-### Premium & Complete Skills Catalog
+### Download & Install Per Skill
 
-Looking for additional production-ready AI skills and workflows? Browse the full commercial catalog on Agensi.io:
+#### 1. `orrerykit-ui-design`
 
-- **Creator Storefront**: [https://agensi.io/creators/naufalarif](https://agensi.io/creators/naufalarif)
-
-### Install the Skill
-
-Using the third-party [Skills CLI](https://github.com/vercel-labs/skills) (Node.js 22+):
+**Via Skills CLI (Node.js 22+):**
 
 ```sh
 npx skills add naufallariff/runbook-skills --skill orrerykit-ui-design
 ```
 
-Or copy the complete directory manually into your target project:
+**Download only this skill folder via Git sparse-checkout:**
+
+```sh
+git clone --filter=blob:none --sparse https://github.com/naufallariff/runbook-skills.git
+cd runbook-skills
+git sparse-checkout set skills/design/orrerykit-ui-design
+```
+
+**Manual copy from a local checkout (PowerShell):**
 
 ```powershell
 New-Item -ItemType Directory -Force .agents/skills | Out-Null
 Copy-Item -Recurse ../runbook-skills/skills/design/orrerykit-ui-design .agents/skills/
 ```
 
+---
+
+#### 2. `do-and-dos-desain`
+
+**Via Skills CLI (Node.js 22+):**
+
+```sh
+npx skills add naufallariff/runbook-skills --skill do-and-dos-desain
+```
+
+**Download only this skill folder via Git sparse-checkout:**
+
+```sh
+git clone --filter=blob:none --sparse https://github.com/naufallariff/runbook-skills.git
+cd runbook-skills
+git sparse-checkout set skills/design/do-and-dos-desain
+```
+
+**Manual copy from a local checkout (PowerShell):**
+
+```powershell
+New-Item -ItemType Directory -Force .agents/skills | Out-Null
+Copy-Item -Recurse ../runbook-skills/skills/design/do-and-dos-desain .agents/skills/
+```
+
 | Host | Project Destination |
 |---|---|
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/orrerykit-ui-design/` |
-| [Codex CLI](https://developers.openai.com/codex/skills/) | `.agents/skills/orrerykit-ui-design/` |
-| [Cursor](https://cursor.com/docs/skills) | `.cursor/skills/orrerykit-ui-design/` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/<slug>/` |
+| [Codex CLI](https://developers.openai.com/codex/skills/) | `.agents/skills/<slug>/` |
+| [Cursor](https://cursor.com/docs/skills) | `.cursor/skills/<slug>/` |
+
+### Premium & Complete Skills Catalog
+
+Looking for additional production-ready AI skills and workflows? Browse the full commercial catalog on Agensi.io:
+
+- **Creator Storefront**: [https://agensi.io/creators/naufalarif](https://agensi.io/creators/naufalarif)
 
 ---
 

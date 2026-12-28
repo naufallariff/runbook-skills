@@ -388,10 +388,57 @@ window.RUNBOOK_CONTENT = {
         "references/: deep domain guides loaded only for the specific subtask.",
         "scripts/ & templates/: deterministic helper scripts and starter blueprints."
       ],
-      sideTitle: "Real Example in This Repo",
-      sidePath: "skills/design/orrerykit-ui-design/",
+      sideTitle: "Active Skills in This Repo",
+      sidePath: "skills/design/orrerykit-ui-design & do-and-dos-desain",
       sideBody:
-        "This repository ships one active skill: orrerykit-ui-design. It bundles SKILL.md, 13 domain references, do-and-dos-desain.md, audit/compose scripts, and a motion template library."
+        "This repository ships two active design skills: orrerykit-ui-design (full art direction, references, scripts, and motion templates) and do-and-dos-desain (concise UI/UX guardrails)."
+    },
+    skillsGallery: {
+      title: "Skills Gallery",
+      desc: "Browse skills by category. Select any card to view its installation commands or store page. Initial batch loads 16 items (4x4 grid) and expands on scroll.",
+      categories: [
+        { id: "all", label: "All" },
+        { id: "design", label: "Design" },
+        { id: "content", label: "Content" },
+        { id: "code", label: "Code" },
+        { id: "architecture", label: "Architecture" },
+        { id: "finance", label: "Finance" },
+        { id: "other", label: "Other" }
+      ],
+      repoLabel: "In Repo",
+      storeLabel: "Agensi.io Store",
+      downloadCta: "Download Guide",
+      storeCta: "Open on Agensi.io",
+      showingText: "Showing",
+      ofText: "of",
+      endText: "All skills in this view loaded.",
+      loadingText: "Scroll to load more skills",
+      items: [
+        { slug: "orrerykit-ui-design", category: "design", source: "repo", path: "skills/design/orrerykit-ui-design", summary: "Art direction, responsive composition, motion choreography, and visual QA for web products." },
+        { slug: "do-and-dos-desain", category: "design", source: "repo", path: "skills/design/do-and-dos-desain", summary: "UI/UX guardrails: zero native controls or scrollbars, no badge spam, bento ratios, and reading hierarchy." },
+        { slug: "anti-ai-slop-ui", category: "design", source: "store", summary: "Audit interfaces for generic visual patterns, misleading metrics, duplicated navigation, and contrast gaps." },
+        { slug: "impeccable-ui-craft", category: "design", source: "store", summary: "Polish layout hierarchy, typography, spacing tokens, and micro-interactions across web and mobile screens." },
+        { slug: "cinematic-scroll-motion", category: "design", source: "store", summary: "Build reversible scroll-driven storytelling, sticky chapters, and reduced-motion fallbacks." },
+        { slug: "bahasa-marketing-copy", category: "content", source: "store", summary: "Write natural Indonesian marketing copy, landing pages, and campaign scripts without robotic phrasing." },
+        { slug: "seo-content-architect", category: "content", source: "store", summary: "Plan search-intent outlines, heading structures, metadata, and citable editorial passages." },
+        { slug: "humanizer-editorial", category: "content", source: "store", summary: "Refine AI-assisted drafts into direct, formal, human-sounding prose in English or Indonesian." },
+        { slug: "product-positioning-kit", category: "content", source: "store", summary: "Define ICP, core differentiators, pricing page messaging, and objection-handling copy." },
+        { slug: "atomic-delivery-code", category: "code", source: "store", summary: "Contract-first implementation in small vertical slices with targeted RED/GREEN verification." },
+        { slug: "clean-code-refactor", category: "code", source: "store", summary: "Reduce complexity, tighten error boundaries, and improve naming across TypeScript, Python, and Go." },
+        { slug: "e2e-playwright-patterns", category: "code", source: "store", summary: "Reliable end-to-end Playwright test suites with deterministic fixtures and visual regression checks." },
+        { slug: "web-perf-vitals", category: "code", source: "store", summary: "Diagnose and optimize LCP, INP, CLS, animation frame budgets, and memory leaks." },
+        { slug: "software-architecture-lead", category: "architecture", source: "store", summary: "Map module dependencies, compare trade-offs, and plan staged migrations with rollback criteria." },
+        { slug: "api-contract-design", category: "architecture", source: "store", summary: "Design consistent REST and GraphQL schemas, pagination, versioning, and RFC 9457 error details." },
+        { slug: "postgres-schema-craft", category: "architecture", source: "store", summary: "Model normalized tables, composite indexes, constraints, and query execution plan tuning." },
+        { slug: "cloudflare-workers-edge", category: "architecture", source: "store", summary: "Build and deploy edge APIs, Durable Objects, and framework apps on Cloudflare Workers." },
+        { slug: "founder-cashflow-model", category: "finance", source: "store", summary: "Weekly cashflow projections across payout delays, supplier terms, payroll, and fixed costs." },
+        { slug: "founder-pnl-clarity", category: "finance", source: "store", summary: "Translate monthly P&L, channel commissions, and unit economics into clear owner decisions." },
+        { slug: "pricing-strategy-lab", category: "finance", source: "store", summary: "Model price sensitivity ranges, channel margins, and tier ladders without promo dependency." },
+        { slug: "billing-stripe-ops", category: "finance", source: "store", summary: "Implement idempotent Stripe checkout, subscription lifecycles, webhooks, and reconciliation." },
+        { slug: "fresh-context-recovery", category: "other", source: "store", summary: "Rebuild exact task state from repository files and git history after agent context resets." },
+        { slug: "delegation-scope-gate", category: "other", source: "store", summary: "Assess whether a bounded task is ready for subagent delegation with clear acceptance gates." },
+        { slug: "security-audit-context", category: "other", source: "store", summary: "Map trust boundaries, secrets hygiene, and threat surfaces before vulnerability testing." }
+      ]
     },
     skillExample: {
       label: "Minimal SKILL.md structure (Agent Skills specification)",
@@ -910,10 +957,57 @@ window.RUNBOOK_CONTENT = {
         "references/: panduan mendalam yang hanya dibuka untuk subtugas terkait.",
         "scripts/ & templates/: skrip deterministik dan templat siap pakai."
       ],
-      sideTitle: "Contoh Nyata di Repositori Ini",
-      sidePath: "skills/design/orrerykit-ui-design/",
+      sideTitle: "Skill Aktif di Repositori Ini",
+      sidePath: "skills/design/orrerykit-ui-design & do-and-dos-desain",
       sideBody:
-        "Repositori ini memuat satu skill aktif: orrerykit-ui-design. Di dalamnya terdapat SKILL.md, 13 file referensi desain, do-and-dos-desain.md, skrip audit/compose, serta templat motion."
+        "Repositori ini memuat dua skill desain aktif: orrerykit-ui-design (arahan visual, referensi, skrip, dan templat motion) serta do-and-dos-desain (aturan inti UI/UX)."
+    },
+    skillsGallery: {
+      title: "Galeri Skills",
+      desc: "Filter skill berdasarkan kategori. Klik kartu mana saja untuk melihat cara unduh atau halaman katalognya. Batch awal memuat 16 item (grid 4x4) lalu bertambah otomatis saat di-scroll.",
+      categories: [
+        { id: "all", label: "Semua" },
+        { id: "design", label: "Design" },
+        { id: "content", label: "Content" },
+        { id: "code", label: "Code" },
+        { id: "architecture", label: "Architecture" },
+        { id: "finance", label: "Finance" },
+        { id: "other", label: "Lainnya" }
+      ],
+      repoLabel: "Di Repo",
+      storeLabel: "Katalog Agensi.io",
+      downloadCta: "Cara Unduh",
+      storeCta: "Buka di Agensi.io",
+      showingText: "Menampilkan",
+      ofText: "dari",
+      endText: "Semua skill pada kategori ini sudah ditampilkan.",
+      loadingText: "Scroll ke bawah untuk memuat skill lainnya",
+      items: [
+        { slug: "orrerykit-ui-design", category: "design", source: "repo", path: "skills/design/orrerykit-ui-design", summary: "Arahan visual, komposisi responsif, koreografi motion, dan QA antarmuka untuk produk web." },
+        { slug: "do-and-dos-desain", category: "design", source: "repo", path: "skills/design/do-and-dos-desain", summary: "Aturan inti UI/UX: tanpa scrollbar atau kontrol native, tanpa badge berlebih, rasio bento, dan hierarki baca." },
+        { slug: "anti-ai-slop-ui", category: "design", source: "store", summary: "Audit antarmuka terhadap pola generik, metrik palsu, navigasi ganda, dan masalah kontras." },
+        { slug: "impeccable-ui-craft", category: "design", source: "store", summary: "Penyempurnaan hierarki layout, tipografi, skala jarak, dan interaksi mikro web serta mobile." },
+        { slug: "cinematic-scroll-motion", category: "design", source: "store", summary: "Animasi berbasis scroll yang reversibel, bab sticky, dan fallback reduced-motion." },
+        { slug: "bahasa-marketing-copy", category: "content", source: "store", summary: "Menulis copy pemasaran, landing page, dan naskah kampanye berbahasa Indonesia secara natural." },
+        { slug: "seo-content-architect", category: "content", source: "store", summary: "Menyusun kerangka artikel SEO berbasis search intent, struktur heading, dan metadata." },
+        { slug: "humanizer-editorial", category: "content", source: "store", summary: "Menyunting draf bantuan AI agar formal, ringkas, dan mengalir alami tanpa gaya robotik." },
+        { slug: "product-positioning-kit", category: "content", source: "store", summary: "Merumuskan ICP, diferensiasi produk, pesan halaman harga, dan argumen nilai utama." },
+        { slug: "atomic-delivery-code", category: "code", source: "store", summary: "Implementasi berbasis kontrak dalam potongan vertikal kecil dengan verifikasi tes terarah." },
+        { slug: "clean-code-refactor", category: "code", source: "store", summary: "Menyederhanakan kompleksitas, merapikan error handling, dan menjaga keterbacaan kode." },
+        { slug: "e2e-playwright-patterns", category: "code", source: "store", summary: "Pengujian end-to-end Playwright yang stabil dengan fixture deterministik dan cek visual." },
+        { slug: "web-perf-vitals", category: "code", source: "store", summary: "Audit dan optimasi LCP, INP, CLS, anggaran frame animasi, serta kebocoran memori." },
+        { slug: "software-architecture-lead", category: "architecture", source: "store", summary: "Pemetaan dependensi modul, perbandingan desain, dan rencana migrasi bertahap dengan rollback." },
+        { slug: "api-contract-design", category: "architecture", source: "store", summary: "Perancangan kontrak REST dan GraphQL, paginasi, versioning, dan format error RFC 9457." },
+        { slug: "postgres-schema-craft", category: "architecture", source: "store", summary: "Desain tabel PostgreSQL, indeks komposit, constraint, dan analisis rencana eksekusi query." },
+        { slug: "cloudflare-workers-edge", category: "architecture", source: "store", summary: "Membangun dan men-deploy API edge, Durable Objects, dan web app di Cloudflare Workers." },
+        { slug: "founder-cashflow-model", category: "finance", source: "store", summary: "Proyeksi arus kas mingguan berdasarkan jeda pencairan kanal, jatuh tempo supplier, dan biaya tetap." },
+        { slug: "founder-pnl-clarity", category: "finance", source: "store", summary: "Membaca laporan laba rugi bulanan, komisi platform, dan margin secara jelas bagi pemilik usaha." },
+        { slug: "pricing-strategy-lab", category: "finance", source: "store", summary: "Menentukan rentang harga jual per kanal berdasarkan margin dan sensitivitas pembeli." },
+        { slug: "billing-stripe-ops", category: "finance", source: "store", summary: "Implementasi checkout Stripe idempoten, siklus langganan, webhook, dan rekonsiliasi." },
+        { slug: "fresh-context-recovery", category: "other", source: "store", summary: "Memulihkan status tugas secara akurat dari file repositori dan riwayat git di sesi baru." },
+        { slug: "delegation-scope-gate", category: "other", source: "store", summary: "Menilai kelayakan delegasi tugas terbatas ke subagent lengkap dengan kriteria verifikasi." },
+        { slug: "security-audit-context", category: "other", source: "store", summary: "Memetakan batas kepercayaan, kebersihan rahasia, dan permukaan ancaman sebelum uji keamanan." }
+      ]
     },
     skillExample: {
       label: "Struktur minimal SKILL.md (spesifikasi Agent Skills)",

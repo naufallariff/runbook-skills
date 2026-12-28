@@ -38,6 +38,8 @@
     selectedNode: urlParams.get("node") || "agents-md",
     selectedOverlap: "prd-plan",
     selectedScale: "all",
+    selectedSkillCat: "all",
+    galleryLimit: 16,
     activePlanIdx: 0
   };
 
@@ -464,8 +466,8 @@
                 <span class="stat-label">${state.lang === "id" ? "Modul Dibuka" : "Modules Read"}</span>
               </div>
               <div class="stat-tile">
-                <span class="stat-num">01</span>
-                <span class="stat-label">${state.lang === "id" ? "Skill Aktif" : "Active Skill"}</span>
+                <span class="stat-num">02</span>
+                <span class="stat-label">${state.lang === "id" ? "Skill Aktif" : "Active Skills"}</span>
               </div>
             </div>
           </aside>
@@ -714,13 +716,16 @@
     });
   }
 
+  let galleryObserver = null;
   function renderSkillsPage(t) {
+    const g = t.skillsGallery;
     els.pageRoot.innerHTML = `
       <section class="section page-section reveal is-visible">
         <div class="section-head">
           <h1>${escapeHtml(t.skillsTitle)}</h1>
           <p class="section-desc justify-text">${escapeHtml(t.skillsDesc)}</p>
         </div>
+
         <div class="bento-skills">
           <article class="info-panel glass-surface tilt-card">
             <h3>${escapeHtml(t.skillsBento.mainTitle)}</h3>
@@ -735,11 +740,197 @@
             <p class="justify-text">${escapeHtml(t.skillsBento.sideBody)}</p>
           </article>
         </div>
+
+        <div class="gallery-block">
+          <div class="section-head gallery-head">
+            <h2>${escapeHtml(g.title)}</h2>
+            <p class="section-desc justify-text">${escapeHtml(g.desc)}</p>
+          </div>
+
+          <div class="tabs-bar gallery-tabs" id="gallery-tabs" role="tablist" aria-label="Skill categories">
+            <div class="tabs-indicator" id="gallery-indicator" aria-hidden="true"></div>
+          </div>
+
+          <div class="gallery-grid" id="gallery-grid"></div>
+          <div class="gallery-status" id="gallery-status"></div>
+          <div class="gallery-sentinel" id="gallery-sentinel" aria-hidden="true"></div>
+        </div>
+
         <div class="terminal-window">
           ${renderTerminalBlock(t.skillExample.label, t.skillExample.code, t.copy)}
         </div>
       </section>
+
+      <div class="command-overlay" id="skill-modal-overlay" hidden>
+        <div class="command-modal skill-modal glass-surface" role="dialog" aria-modal="true" aria-label="Skill download guide">
+          <div class="skill-modal-head">
+            <div>
+              <h3 class="skill-modal-title" id="skill-modal-title"></h3>
+              <span class="skill-modal-meta" id="skill-modal-meta"></span>
+            </div>
+            <button type="button" class="icon-btn" id="skill-modal-close" aria-label="Close">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+          <div class="skill-modal-body" id="skill-modal-body"></div>
+        </div>
+      </div>
     `;
+
+    const tabsEl = document.getElementById("gallery-tabs");
+    const indicatorEl = document.getElementById("gallery-indicator");
+    const gridEl = document.getElementById("gallery-grid");
+    const statusEl = document.getElementById("gallery-status");
+    const sentinelEl = document.getElementById("gallery-sentinel");
+    const modalOverlay = document.getElementById("skill-modal-overlay");
+    const modalTitle = document.getElementById("skill-modal-title");
+    const modalMeta = document.getElementById("skill-modal-meta");
+    const modalBody = document.getElementById("skill-modal-body");
+    const modalClose = document.getElementById("skill-modal-close");
+    let lastTrigger = null;
+
+    const positionGalleryIndicator = () => {
+      const active = tabsEl.querySelector('.tab-btn[aria-selected="true"]');
+      if (!active || !indicatorEl) return;
+      indicatorEl.style.width = `${active.offsetWidth}px`;
+      indicatorEl.style.transform = `translateX(${active.offsetLeft - 6}px)`;
+    };
+
+    const getFiltered = () =>
+      state.selectedSkillCat === "all"
+        ? g.items
+        : g.items.filter((it) => it.category === state.selectedSkillCat);
+
+    const openSkillModal = (item, trigger) => {
+      lastTrigger = trigger;
+      modalTitle.textContent = item.slug;
+      const catObj = g.categories.find((c) => c.id === item.category);
+      modalMeta.textContent = `${catObj ? catObj.label : item.category} / ${item.source === "repo" ? g.repoLabel : g.storeLabel}`;
+
+      if (item.source === "repo") {
+        const cliCmd = `npx skills add naufallariff/runbook-skills --skill ${item.slug}`;
+        const sparseCmd = `git clone --filter=blob:none --sparse https://github.com/naufallariff/runbook-skills.git\ncd runbook-skills\ngit sparse-checkout set ${item.path}`;
+        modalBody.innerHTML = `
+          <p class="justify-text">${escapeHtml(item.summary)}</p>
+          <div class="terminal-window">
+            ${renderTerminalBlock("Skills CLI", cliCmd, t.copy)}
+          </div>
+          <div class="terminal-window">
+            ${renderTerminalBlock("Git Sparse Download", sparseCmd, t.copy)}
+          </div>
+        `;
+      } else {
+        modalBody.innerHTML = `
+          <p class="justify-text">${escapeHtml(item.summary)}</p>
+          <div class="skill-modal-actions">
+            <a href="https://agensi.io/creators/naufalarif" target="_blank" rel="noopener noreferrer" class="btn-capsule btn-obsidian">
+              <span>${escapeHtml(g.storeCta)}</span>
+              <span class="btn-arrow-circle" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                  <path d="M3.5 8H12.5M8.5 4L12.5 8L8.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+          </div>
+        `;
+      }
+      modalOverlay.hidden = false;
+      requestAnimationFrame(() => modalClose.focus());
+    };
+
+    const closeSkillModal = () => {
+      modalOverlay.hidden = true;
+      if (lastTrigger) lastTrigger.focus();
+    };
+
+    const paintGrid = () => {
+      const filtered = getFiltered();
+      const visible = filtered.slice(0, state.galleryLimit);
+
+      gridEl.innerHTML = visible
+        .map((item) => {
+          const catObj = g.categories.find((c) => c.id === item.category);
+          const isRepo = item.source === "repo";
+          return `
+            <button type="button" class="skill-card glass-surface tilt-card cat-${item.category}" data-slug="${escapeHtml(item.slug)}">
+              <div class="skill-card-top">
+                <span class="skill-cat-label"><span class="skill-dot dot-${item.category}" aria-hidden="true"></span>${escapeHtml(catObj ? catObj.label : item.category)}</span>
+                <span class="skill-source-text ${isRepo ? "is-repo" : ""}">${escapeHtml(isRepo ? g.repoLabel : g.storeLabel)}</span>
+              </div>
+              <h3 class="skill-card-title">${escapeHtml(item.slug)}</h3>
+              <p class="skill-card-desc justify-text">${escapeHtml(item.summary)}</p>
+              <span class="skill-card-action">${escapeHtml(isRepo ? g.downloadCta : g.storeCta)}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      const hasMore = visible.length < filtered.length;
+      statusEl.textContent = hasMore
+        ? `${g.showingText} ${visible.length} ${g.ofText} ${filtered.length} (${g.loadingText})`
+        : `${g.showingText} ${visible.length} ${g.ofText} ${filtered.length}. ${g.endText}`;
+      bindTiltCards();
+    };
+
+    const paintTabs = () => {
+      tabsEl.querySelectorAll(".tab-btn").forEach((b) => b.remove());
+      g.categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn";
+        btn.setAttribute("role", "tab");
+        btn.dataset.cat = cat.id;
+        btn.setAttribute("aria-selected", cat.id === state.selectedSkillCat ? "true" : "false");
+        btn.textContent = cat.label;
+        tabsEl.appendChild(btn);
+      });
+      requestAnimationFrame(positionGalleryIndicator);
+    };
+
+    paintTabs();
+    paintGrid();
+
+    tabsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn || btn.dataset.cat === state.selectedSkillCat) return;
+      state.selectedSkillCat = btn.dataset.cat;
+      state.galleryLimit = 16;
+      paintTabs();
+      paintGrid();
+    });
+
+    gridEl.addEventListener("click", (e) => {
+      const card = e.target.closest(".skill-card");
+      if (!card) return;
+      const item = g.items.find((it) => it.slug === card.dataset.slug);
+      if (item) openSkillModal(item, card);
+    });
+
+    modalClose.addEventListener("click", closeSkillModal);
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) closeSkillModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modalOverlay.hidden) closeSkillModal();
+    });
+
+    if (galleryObserver) galleryObserver.disconnect();
+    galleryObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const filtered = getFiltered();
+          if (state.galleryLimit < filtered.length) {
+            state.galleryLimit = Math.min(filtered.length, state.galleryLimit + 8);
+            paintGrid();
+          }
+        });
+      },
+      { rootMargin: "120px 0px" }
+    );
+    galleryObserver.observe(sentinelEl);
   }
 
   function renderMatrixPage(t) {
