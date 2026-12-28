@@ -1,14 +1,43 @@
-# Repository conventions
+<!-- BEGIN FYURAA WORKSPACE v2 -->
+Read `.agents/context.md` first; start with at most 1–3 relevant documents. Global source: `C:/knowledge/Obsidian-Vault/01-global/agent-context/bootstrap.md`.
+HARD DENY: never inspect `.env*`, auth.json, credentials/token stores, private keys, .npmrc/.pypirc/.netrc; never traverse node_modules, target, dist, build, .next/.nuxt, coverage, cache, vendor, logs or .git contents. Native credential managers may authenticate without exposing secrets. Use ordinary git status/diff metadata commands when relevant, not manual .git browsing.
+PRD/SRS/design/ADR/roadmap/state stay INTERNAL project. Contract/test before feature code; targeted cheap RED/GREEN per slice; heavy gates at checkpoints, not each edit. These latest user constraints supersede conflicting vendor boilerplate; retain all compatible project-specific design/scope rules. No automatic install/push/deploy.
+<!-- END FYURAA WORKSPACE v2 -->
 
-Maintain vendor-neutral, modular agent skills. Welcome external contributions under the same review rules.
+# AGENTS.md — Runbook Skills
 
-1. Store skills in `skills/<domain>/<slug>/`. Use lowercase kebab-case domain and slug names, with globally unique slugs.
-2. Start `SKILL.md` at byte zero with YAML frontmatter containing only `name` and `description`. Match `name` to the directory slug; describe capability and activation in 1-1024 characters.
-3. Include populated level-two headings: `Core Constraints`, `Execution Protocol`, `Failure Modes / What NOT to Do`, and `Verification Gate`.
-4. Keep task-specific references in the skill directory and load them on demand. Preserve relative links when moving files.
-5. Exclude secrets, private URLs, personal account identifiers, and private personal data. Use synthetic examples. Retain legally required copyright and attribution notices.
-6. Cite primary sources and verify redistribution rights for included material. Do not claim certification or endorsements.
-7. Run `node --test scripts/validate-skills.test.mjs` and `node scripts/validate-skills.mjs` before submitting. Static scanning is a heuristic; manually inspect the full diff for secrets and personal data.
-8. Keep ZIP packaging, distributions, paid products, and marketplace operations outside this public repository.
-9. Keep the README catalog, skill count, contribution contract, attribution ledger, and Unreleased changelog consistent with the source tree. Use direct language and checkable claims.
-10. Scope every Git command with `git -C <repo>`. The sibling private factory has an independent history and remote. Use concise Conventional Commit messages without AI co-author or agent trailers.
+Root entrypoint for AI coding agents working in `runbook-skills`. Read this file first, then open only the targeted documents needed for the current task.
+
+## Repository Map
+
+```text
+runbook-skills/
+├── AGENTS.md                 # Root agent entrypoint (this file)
+├── README.md                 # Public overview, architecture map, and setup
+├── index.html                # Static learning platform (EN / ID, GitHub Pages ready)
+├── assets/                   # Brand logo, favicon, stylesheets, and client scripts
+├── .agents/
+│   ├── context.md            # Short session bootstrap context
+│   ├── rules.md              # Non-negotiable engineering and writing constraints
+│   └── workflow.md           # Step-by-step execution and verification protocol
+├── docs/
+│   ├── prd.md                # Product scope, audience, and non-goals
+│   ├── design.md             # Visual system, layout tokens, and motion rules
+│   ├── spec.md               # Technical architecture, data model, and contracts
+│   └── progress.md           # Milestones, active tasks, and release checklist
+├── skills/
+│   └── design/
+│       └── orrerykit-ui-design/
+├── scripts/                  # Dependency-free skill validator and tests
+├── .github/workflows/        # CI validation and GitHub Pages deployment
+└── archive/                  # Git-ignored local archive of retired skills
+```
+
+## Working Rules
+
+1. **Read order**: Start with `AGENTS.md`, then read `.agents/rules.md` and `.agents/workflow.md`. Load `docs/prd.md`, `docs/design.md`, `docs/spec.md`, or `docs/progress.md` on demand.
+2. **Active skills**: Store active reusable skills under `skills/<domain>/<slug>/` with lowercase kebab-case names and a valid `SKILL.md`. Keep retired or personal experiments in `archive/` (ignored by Git).
+3. **Documentation parity**: Keep `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `ATTRIBUTION.md`, and `docs/progress.md` synchronized with the actual source tree.
+4. **Learning site integrity**: The static learning platform (`index.html`, `assets/styles.css`, `assets/app.js`, `assets/content.js`) must remain zero-dependency, bilingual (English default, Indonesian toggle), formal and concise, and accessible under `prefers-reduced-motion`.
+5. **Security and hygiene**: Never commit secrets, tokens, personal home paths, or private credentials. Scope Git commands with `git -C <repo>` and use concise Conventional Commits without AI co-author trailers.
+6. **Verification**: Validate changes with `node --test scripts/validate-skills.test.mjs` and `node scripts/validate-skills.mjs` when Node.js 22+ is available, and manually inspect the diff before pushing.

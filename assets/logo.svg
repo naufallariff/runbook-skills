@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" fill="none" role="img" aria-label="Runbook">
+  <rect x="2" y="4" width="40" height="40" rx="10" fill="#1D1D1F"/>
+  <path d="M13 14.5C13 13.6716 13.6716 13 14.5 13H24.5C28.0899 13 31 15.9101 31 19.5C31 22.1897 29.3665 24.4981 27.0378 25.4834L31.4 33.2C31.7165 33.7599 31.312 34.45 30.6691 34.45H27.3212C26.9041 34.45 26.5194 34.2248 26.3155 33.861L22.55 27.15H17.5V33.6C17.5 34.0694 17.1194 34.45 16.65 34.45H13.85C13.3806 34.45 13 34.0694 13 33.6V14.5Z" fill="#FFFFFF"/>
+  <path d="M17.5 17.2V23.1H24.2C25.9121 23.1 27.2 21.8621 27.2 20.15C27.2 18.4379 25.9121 17.2 24.2 17.2H17.5Z" fill="#1D1D1F"/>
+  <circle cx="33.5" cy="12.5" r="3.5" fill="#0071E3"/>
+  <text x="54" y="29" fill="#1D1D1F" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', sans-serif" font-size="20" font-weight="600" letter-spacing="-0.03em">Runbook</text>
+  <text x="142" y="29" fill="#6E6E73" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', sans-serif" font-size="20" font-weight="400" letter-spacing="-0.02em">Skills</text>
+</svg>

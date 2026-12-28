@@ -1,94 +1,146 @@
-﻿# Runbook Skills
+﻿<p align="center">
+  <img src="assets/logo.svg" alt="Runbook Skills" width="240" />
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
-[![Skills: 6](https://img.shields.io/badge/Skills-6-2563eb?style=flat-square)](#skill-catalog)
-[![CI](https://img.shields.io/github/actions/workflow/status/naufallariff/runbook-skills/validate-skills.yml?branch=main&label=CI&style=flat-square)](https://github.com/naufallariff/runbook-skills/actions/workflows/validate-skills.yml)
-[![Standard: Agent Skills](https://img.shields.io/badge/Standard-Agent%20Skills-0f766e?style=flat-square)](https://agentskills.io/specification)
+<h1 align="center">Runbook Skills</h1>
 
-**Repeatable workflows for architecture decisions, tested web features, and deliberate interface design.**
+<p align="center">
+  <strong>Agentic AI Repository Architecture, Initial Planning Playbook, and Modular UI Design Skill.</strong><br/>
+  A concise, structured reference repository and bilingual (EN / ID) static learning platform for planning web and app projects with AI coding agents.
+</p>
 
-Six open-source skills turn a task into constraints, execution steps, failure checks, and verification evidence. Read the workflow, install only what you need, and keep its supporting references close. Original skill text and code are MIT licensed.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1d1d1f?style=flat-square" alt="License: MIT" /></a>
+  <a href="#active-skill"><img src="https://img.shields.io/badge/Active_Skill-1-0071e3?style=flat-square" alt="Active Skill: 1" /></a>
+  <a href="https://agensi.io/creators/naufalarif"><img src="https://img.shields.io/badge/Skills_Store-Agensi.io-ff375f?style=flat-square" alt="Skills Catalog on Agensi.io" /></a>
+  <a href="https://github.com/naufallariff/runbook-skills/actions/workflows/validate-skills.yml"><img src="https://img.shields.io/github/actions/workflow/status/naufallariff/runbook-skills/validate-skills.yml?branch=main&label=CI&style=flat-square" alt="CI" /></a>
+  <a href="https://agentskills.io/specification"><img src="https://img.shields.io/badge/Standard-Agent_Skills-6e6e73?style=flat-square" alt="Agent Skills Standard" /></a>
+</p>
 
-[Browse the catalog](#skill-catalog) · [Quick start](#quick-start) · [Contribute](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+---
 
-## Architecture
+## Overview
+
+`runbook-skills` combines two practical resources in one clean repository:
+
+1. **Interactive Learning Platform (`index.html`)** — A zero-dependency, Apple-inspired documentation site in **English** and **Bahasa Indonesia** explaining how to structure a repository and plan an application before writing code in the Agentic AI era (`AGENTS.md`, `CLAUDE.md`, `PRD`, `DESIGN.md`, `Spec`, `Rules / Constitution`, `Workflow`, `Progress / Roadmap / Tasks`, and `Skills`).
+2. **Modular Design Skill (`skills/design/orrerykit-ui-design/`)** — A self-contained, reusable UI design skill package with rules, references, scripts, and motion templates.
+
+---
+
+## Repository Structure
 
 ```text
 runbook-skills/
-|-- skills/<domain>/<slug>/
-|   |-- SKILL.md                # Trigger, constraints, workflow, checks
-|   |-- references/             # Optional detail, loaded on demand
-|   `-- LICENSE                # Included where present; preserve notices
-|-- scripts/                   # Dependency-free validator and tests
-`-- .github/workflows/         # Validation on pushes and pull requests
-
-domains: architecture / engineering / design
+├── AGENTS.md                         # Root entrypoint read by AI coding agents
+├── README.md                         # Public repository overview (this file)
+├── index.html                        # Bilingual (EN / ID) static learning platform
+├── assets/
+│   ├── logo.svg                      # Brand wordmark
+│   ├── favicon.svg                   # Square brand icon
+│   ├── styles.css                    # Apple-style design tokens, layout, and motion
+│   ├── content.js                    # Structured EN & ID curriculum and examples
+│   └── app.js                        # Interactive explorer, tabs, filters, and i18n
+├── .agents/
+│   ├── context.md                    # Short workspace bootstrap context
+│   ├── rules.md                      # Non-negotiable agent rules (constitution)
+│   └── workflow.md                   # Execution and verification loop
+├── docs/
+│   ├── prd.md                        # Product scope, target audience, and non-goals
+│   ├── design.md                     # Visual tokens, typography, layout, and motion
+│   ├── spec.md                       # Technical contract and module architecture
+│   └── progress.md                   # Milestones, current status, and release checklist
+├── skills/
+│   └── design/
+│       └── orrerykit-ui-design/      # Active reusable UI design skill
+├── scripts/
+│   ├── validate-skills.mjs           # Dependency-free repository & skill validator
+│   └── validate-skills.test.mjs      # Validator test suite
+├── .github/workflows/
+│   ├── validate-skills.yml           # CI validation workflow
+│   └── deploy-pages.yml              # GitHub Pages deployment workflow
+└── archive/                          # Local-only archive (git-ignored)
 ```
 
-Domains organize the catalog. Install the complete `<slug>/` directory into your host's skill directory, preserving relative references.
+---
 
-## Skill catalog
+## Active Skill
 
-| Domain | Skill | Use it to |
+| Domain | Skill | Purpose |
 |---|---|---|
-| **architecture** | [software-architecture-lead](skills/architecture/software-architecture-lead/SKILL.md) | Map dependencies, compare designs, and plan a staged migration with rollback criteria. |
-| **engineering** | [fullstack-web-playbook](skills/engineering/fullstack-web-playbook/SKILL.md) | Ship a tested vertical slice across UI, authorization, schemas, and database transactions. |
-| engineering | [fresh-context-recovery](skills/engineering/fresh-context-recovery/SKILL.md) | Rebuild task state from repository evidence after context loss. |
-| engineering | [delegation-scope-gate](skills/engineering/delegation-scope-gate/SKILL.md) | Assess whether a bounded task is suitable for delegation. |
-| **design** | [design-architect](skills/design/design-architect/SKILL.md) | Define complete UI states, semantic color tokens, and accessibility checks. |
-| design | [ui-motion-craft](skills/design/ui-motion-craft/SKILL.md) | Implement interruptible transitions with focus handling and reduced-motion fallbacks. |
+| **design** | [`orrerykit-ui-design`](skills/design/orrerykit-ui-design/SKILL.md) | Design and build distinctive websites, landing pages, shops, dashboards, and interactive products with structured discovery, art direction, responsive composition, and motion choreography. |
 
-## Install
+> Legacy skills from v1.0 are preserved locally inside `archive/` and excluded from version control via `.gitignore`.
 
-From your target project, use the third-party [Skills CLI](https://github.com/vercel-labs/skills) with Node.js 22.20+ to select a skill and host:
+### Premium & Complete Skills Catalog
+
+Looking for additional production-ready AI skills and workflows? Browse the full commercial catalog on Agensi.io:
+
+- **Creator Storefront**: [https://agensi.io/creators/naufalarif](https://agensi.io/creators/naufalarif)
+
+### Install the Skill
+
+Using the third-party [Skills CLI](https://github.com/vercel-labs/skills) (Node.js 22+):
 
 ```sh
-npx skills add naufallariff/runbook-skills --skill software-architecture-lead
+npx skills add naufallariff/runbook-skills --skill orrerykit-ui-design
 ```
 
-Replace the slug with any catalog entry. Review the selected workflow before allowing it to run tools. The installer downloads from GitHub; newly committed skills become available there after publication.
-
-For a local checkout, copy a complete skill directory. This PowerShell example installs into the target project's Codex directory; run it from that project and adjust the checkout path:
+Or copy the complete directory manually into your target project:
 
 ```powershell
 New-Item -ItemType Directory -Force .agents/skills | Out-Null
-Copy-Item -Recurse ../runbook-skills/skills/architecture/software-architecture-lead .agents/skills/
+Copy-Item -Recurse ../runbook-skills/skills/design/orrerykit-ui-design .agents/skills/
 ```
 
-POSIX equivalent:
+| Host | Project Destination |
+|---|---|
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/orrerykit-ui-design/` |
+| [Codex CLI](https://developers.openai.com/codex/skills/) | `.agents/skills/orrerykit-ui-design/` |
+| [Cursor](https://cursor.com/docs/skills) | `.cursor/skills/orrerykit-ui-design/` |
+
+---
+
+## Learning Platform Preview & GitHub Pages Deploy
+
+### Local Preview
+
+Open `index.html` directly in any modern browser, or serve locally:
 
 ```sh
-mkdir -p .agents/skills
-cp -R ../runbook-skills/skills/architecture/software-architecture-lead .agents/skills/
+npx serve .
+# or with Python
+python -m http.server 8080
 ```
 
-## Quick start
+### Deploy to GitHub Pages
 
-1. Choose one skill from the catalog and install its complete directory.
-2. Open the target project in your agent host. Use the host-specific destination below for manual installation.
-3. Ask for a bounded result, then inspect the proposed changes and verification evidence.
+This repository is pre-configured with [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
 
-| Host | Project destination | First task |
-|---|---|---|
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/<slug>/` | `/software-architecture-lead Plan a staged refactor of this module.` |
-| [Codex CLI](https://developers.openai.com/codex/skills/) | `.agents/skills/<slug>/` | `$software-architecture-lead Map this module's dependencies and propose a migration.` |
-| [Cursor](https://cursor.com/docs/skills) | `.cursor/skills/<slug>/` | Ask Agent to use `software-architecture-lead` to review module boundaries. |
+1. Push your `main` branch to GitHub:
+   ```sh
+   git add .
+   git commit -m "feat: restructure repo and add bilingual agentic planning platform"
+   git push -u origin main
+   ```
+2. Open **Repository Settings → Pages** on GitHub.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. Every push to `main` automatically deploys the learning platform to:
+   `https://naufallariff.github.io/runbook-skills/`
 
-Skill discovery and tool permissions depend on the installed host version and local policy. These are portable instructions; verify the result in your project.
+---
 
-## Contribute a workflow
+## Validation & Contributing
 
-Have a recurring engineering task with a clear trigger and a checkable result? [Open an issue](https://github.com/naufallariff/runbook-skills/issues) or submit a focused pull request. Follow [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md), and the [PR template](.github/PULL_REQUEST_TEMPLATE.md).
-
-Run the same checks as CI with Node.js 22 or newer; no dependency installation is needed:
+Run the dependency-free checks with Node.js 22+:
 
 ```sh
 node --test scripts/validate-skills.test.mjs
 node scripts/validate-skills.mjs
 ```
 
-CI reports **passing** only when both commands succeed. The live badge reflects GitHub's latest workflow state, which may be unavailable before the first push. Reviewers also check scope, source rights, and the full diff for private data. ZIP packaging and commercial release operations belong in a separate private factory.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md), [CHANGELOG.md](CHANGELOG.md), and [ATTRIBUTION.md](ATTRIBUTION.md) for guidelines, release history, and source references.
 
-## License and sources
+## License
 
-See [LICENSE](LICENSE) for MIT terms and [ATTRIBUTION.md](ATTRIBUTION.md) for primary references and source-use rules. Retain copyright notices when redistributing. Linked standards keep their own terms; no affiliation, certification, or endorsement is claimed.
+MIT License — see [LICENSE](LICENSE).
