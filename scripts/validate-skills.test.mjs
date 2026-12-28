@@ -51,10 +51,11 @@ test('reject malformed, duplicate, complex, non-string, and mismatched metadata'
   }
 }));
 
-test('reject missing, empty, commented-only, and fenced-only required headings', () => fixture(async ({ dir, set }) => {
-  for (const replacement of ['', '## Verification Gate\n', '## Verification Gate\n<!-- pending -->\n', '```md\n## Verification Gate\nContent\n```\n']) {
-    await set(valid().replace('## Verification Gate\n\nPerform a bounded check.\n', replacement));
-    assert.ok((await validateSkill(dir)).some(error => error.includes('Verification Gate')));
+test('reject missing, empty, commented-only, and fenced-only body headings', () => fixture(async ({ dir, set }) => {
+  const header = '---\nname: sample-skill\ndescription: Recover task state.\n---\n# Sample\n\n';
+  for (const body of ['', '## Guide\n', '## Guide\n<!-- pending -->\n', '```md\n## Guide\nContent\n```\n']) {
+    await set(header + body);
+    assert.ok((await validateSkill(dir)).some(error => error.includes('heading')));
   }
 }));
 

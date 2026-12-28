@@ -1,6 +1,6 @@
 ---
 name: do-and-dos-desain
-description: Core UI/UX design rules for ShelfUI and all products: concise visual-first interfaces, zero native browser controls or scrollbars, no eyebrows or badge pills, minimal borders/gradients, free continuous pointer scrolling, Priority+ adaptive tables, precision bento grid ratios, and human reading-pattern psychology.
+description: "Core UI/UX design rules for ShelfUI and all products: concise visual-first interfaces, zero native browser controls or scrollbars, no eyebrows or badge pills, minimal borders/gradients, free continuous pointer scrolling, Priority+ adaptive tables, precision bento grid ratios, and human reading-pattern psychology."
 ---
 
 # Do and Don'ts Design Standard

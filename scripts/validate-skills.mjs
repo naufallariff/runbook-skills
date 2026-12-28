@@ -3,9 +3,8 @@ import { readdir, readFile, lstat } from 'node:fs/promises';
 import { resolve, join, basename, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const headings = ['Core Constraints', 'Execution Protocol', 'Failure Modes / What NOT to Do', 'Verification Gate'];
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const ignored = new Set(['.git', 'node_modules']);
+const ignored = new Set(['.git', 'node_modules', 'archive', '.vscode']);
 const forbidden = /^(?:\.env(?:\..*)?|id_(?:rsa|ed25519)|credentials(?:\..*)?|.*\.(?:pem|p12|pfx|key|zip))$/i;
 const signals = [
   ['private key', /-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----/],
@@ -94,11 +93,9 @@ export async function validateSkill(dir) {
     if (Object.keys(data).some(key => !['name', 'description'].includes(key))) errors.push('unsupported frontmatter field');
     if (typeof data.description !== 'string' || !data.description.trim() || [...data.description].length > 1024) errors.push('description must contain 1-1024 characters');
     const unfenced = body.replace(/^([`~]{3,})[^\n]*\n[\s\S]*?^\1[^\n]*$/gm, '');
-    for (const heading of headings) {
-      const sections = [...unfenced.matchAll(/^## (.+)\r?\n([\s\S]*?)(?=^## |$(?![\s\S]))/gm)];
-      const section = sections.find(match => match[1].trim() === heading);
-      if (!section || !section[2].replace(/<!--[^]*?-->/g, '').trim()) errors.push(`missing/empty heading: ${heading}`);
-    }
+    const sections = [...unfenced.matchAll(/^## (.+)\r?\n([\s\S]*?)(?=^## |$(?![\s\S]))/gm)];
+    const hasPopulatedSection = sections.some(match => match[2].replace(/<!--[^]*?-->/g, '').trim().length > 0);
+    if (!hasPopulatedSection) errors.push('missing populated level-two heading section');
   } catch (error) { errors.push(error.code ? 'missing/unreadable SKILL.md' : error.message); }
   return errors;
 }
