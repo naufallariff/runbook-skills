@@ -6,11 +6,12 @@ Visual, typographic, layout, and motion specification for the Runbook Skills lea
 
 - **Surface Philosophy**: Borderless floating rounded surfaces (`border: 0`, `border-radius: 24px–32px`) elevated by a dual shadow system: a soft tactile offset floor shadow (`0 6px 0 rgba(15, 23, 42, 0.055)`) plus diffused ambient depth (`0 22px 48px -14px rgba(15, 23, 42, 0.11)`).
 - **Glossy Glass Sheen**: Translucent glass panels (`backdrop-filter: saturate(200%) blur(28px)`) with a crisp top specular rim (`inset 0 1.5px 0 rgba(255, 255, 255, 0.92)`) and subtle pointer-tracking light reflection.
-- **Ambient Canvas**: Pure white canvas (`#ffffff`) in light mode and pure black canvas (`#000000`) in dark mode, with vibrant colorful radial glass blooms behind the floating panels.
-- **Palette**:
-  - Primary Ink: `#111318` (light) / `#f5f7fb` (dark)
-  - Secondary Ink: `#535865` (light) / `#a5acc0` (dark)
-  - Colorful Accents: Electric Blue (`#0066ff`), Iris Violet (`#7c3aed`), Mint (`#00b876`), Coral (`#ff375f`), Amber (`#ff9500`), Cyan (`#06b6d4`).
+- **Ambient Canvas**: Pure white dotted canvas (`#ffffff`) in light mode and pure black dotted canvas (`#000000`) in dark mode, with whisper-thin radial glow behind liquid glass panels.
+- **60 / 30 / 10 Color Ratio (Coolors Palette `#3A86FF` / `#8338EC` / `#FF006E` / `#FFBE0B` / `#FB5607`)**:
+  - 60% Neutral Canvas (`#ffffff` / `#000000`) + Primary Ink (`#14151a` / `#f5f7fb`).
+  - 30% Translucent Liquid Glass & Obsidian (`#18181b`) surfaces.
+  - 10% Controlled Palette Weights: Blue `#3a86ff` (primary), Violet `#8338ec` (secondary), Pink `#ff006e` (mandatory/semantic), Yellow `#ffbe0b` (light accent), Orange `#fb5607` (minimal micro-accent).
+- **Layout & Bento Ratios**: Golden Ratio (`1.618:1`) Hero Bento, 12-column grid tracks (`4:8` / `1:2` Explorer, `5:7` Sticky Planning, `8:4` / `2:1` Skills, `6:6` / `1:1` Comparisons) on an `8px` spatial rhythm.
 
 ## 2. Typography & Alignment
 

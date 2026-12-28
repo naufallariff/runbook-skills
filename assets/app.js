@@ -2,15 +2,19 @@
   const DATA = window.RUNBOOK_CONTENT;
   if (!DATA) return;
 
+  const inPages = window.location.pathname.replace(/\\/g, "/").includes("/pages/");
+  const rootPrefix = inPages ? "../" : "";
+  const pagesPrefix = inPages ? "" : "pages/";
+
   const PAGE_ORDER = [
-    { id: "overview", file: "index.html", num: "01" },
-    { id: "explorer", file: "explorer.html", num: "02" },
-    { id: "entrypoints", file: "entrypoints.html", num: "03" },
-    { id: "planning", file: "planning.html", num: "04" },
-    { id: "overlaps", file: "overlaps.html", num: "05" },
-    { id: "skills", file: "skills.html", num: "06" },
-    { id: "matrix", file: "matrix.html", num: "07" },
-    { id: "deploy", file: "deploy.html", num: "08" }
+    { id: "overview", file: `${rootPrefix}index.html`, num: "01" },
+    { id: "explorer", file: `${pagesPrefix}explorer.html`, num: "02" },
+    { id: "entrypoints", file: `${pagesPrefix}entrypoints.html`, num: "03" },
+    { id: "planning", file: `${pagesPrefix}planning.html`, num: "04" },
+    { id: "overlaps", file: `${pagesPrefix}overlaps.html`, num: "05" },
+    { id: "skills", file: `${pagesPrefix}skills.html`, num: "06" },
+    { id: "matrix", file: `${pagesPrefix}matrix.html`, num: "07" },
+    { id: "deploy", file: `${pagesPrefix}deploy.html`, num: "08" }
   ];
 
   const PAGE_FILE_MAP = Object.fromEntries(PAGE_ORDER.map((p) => [p.id, p.file]));
@@ -82,7 +86,7 @@
       </div>
 
       <aside class="icon-rail" id="sidebar" aria-label="Documentation chapters">
-        <a href="index.html" class="rail-brand" aria-label="Runbook Home">
+        <a href="${PAGE_FILE_MAP.overview}" class="rail-brand" aria-label="Runbook Home">
           <svg width="36" height="36" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <rect x="4" y="4" width="56" height="56" rx="18" class="brand-bg"/>
             <path d="M20 19C20 17.8954 20.8954 17 22 17H35C40.5228 17 45 21.4772 45 27C45 31.1169 42.5122 34.6531 38.9583 36.1852L45.5 47.4C45.95 48.1714 45.3934 49.14 44.5 49.14H39.8C39.2022 49.14 38.6508 48.8178 38.3578 48.2968L32.8 38.4H26.4V47.94C26.4 48.6027 25.8627 49.14 25.2 49.14H21.2C20.5373 49.14 20 48.6027 20 47.94V19Z" class="brand-letter"/>
@@ -126,7 +130,7 @@
                   <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
                 </svg>
               </button>
-              <a href="index.html" class="topbar-title-group">
+              <a href="${PAGE_FILE_MAP.overview}" class="topbar-title-group">
                 <span class="topbar-brand">Runbook</span>
                 <span class="topbar-sub" id="topbar-page-crumb"></span>
               </a>
@@ -177,10 +181,10 @@
             <footer class="footer glass-surface">
               <div class="footer-left"><span data-i18n="footerCopy"></span></div>
               <div class="footer-links">
-                <a href="README.md">README</a>
-                <a href="AGENTS.md">AGENTS.md</a>
-                <a href="docs/prd.md">PRD</a>
-                <a href="docs/design.md">Design</a>
+                <a href="${rootPrefix}README.md">README</a>
+                <a href="${rootPrefix}AGENTS.md">AGENTS.md</a>
+                <a href="${rootPrefix}docs/prd.md">PRD</a>
+                <a href="${rootPrefix}docs/design.md">Design</a>
                 <a href="https://agensi.io/creators/naufalarif" target="_blank" rel="noopener noreferrer">Agensi.io Store</a>
                 <a href="https://github.com/naufallariff/runbook-skills" target="_blank" rel="noopener noreferrer">GitHub</a>
               </div>
@@ -190,11 +194,11 @@
       </div>
 
       <nav class="mobile-dock" aria-label="Quick mobile navigation">
-        <a href="index.html" class="dock-item" data-target="overview">01</a>
-        <a href="explorer.html" class="dock-item" data-target="explorer">02</a>
-        <a href="planning.html" class="dock-item" data-target="planning">04</a>
-        <a href="overlaps.html" class="dock-item" data-target="overlaps">05</a>
-        <a href="matrix.html" class="dock-item" data-target="matrix">07</a>
+        <a href="${PAGE_FILE_MAP.overview}" class="dock-item" data-target="overview">01</a>
+        <a href="${PAGE_FILE_MAP.explorer}" class="dock-item" data-target="explorer">02</a>
+        <a href="${PAGE_FILE_MAP.planning}" class="dock-item" data-target="planning">04</a>
+        <a href="${PAGE_FILE_MAP.overlaps}" class="dock-item" data-target="overlaps">05</a>
+        <a href="${PAGE_FILE_MAP.matrix}" class="dock-item" data-target="matrix">07</a>
         <button type="button" class="dock-item dock-menu-trigger" id="dock-menu-btn" aria-label="Open menu">
           <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M3 6H17M3 10H17M3 14H17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
@@ -361,7 +365,12 @@
   function renderOverviewPage(t) {
     const visitedPct = Math.round((visitedSet.size / PAGE_ORDER.length) * 100);
     const ringOffset = (113.1 * (1 - visitedPct / 100)).toFixed(1);
-    const pillarLinks = ["entrypoints.html", "planning.html", "explorer.html", "skills.html"];
+    const pillarLinks = [
+      PAGE_FILE_MAP.entrypoints,
+      PAGE_FILE_MAP.planning,
+      PAGE_FILE_MAP.explorer,
+      PAGE_FILE_MAP.skills
+    ];
     const heroHtml =
       state.lang === "id"
         ? `Struktur Repo & <span class="hl-pill">Planning</span> Awal Era <span class="hl-pill hl-pill-mint">Agentic AI</span>`
@@ -380,7 +389,7 @@
               <h1 class="hero-title">${heroHtml}</h1>
               <p class="hero-lead justify-text">${escapeHtml(t.heroLead)}</p>
               <div class="hero-actions">
-                <a href="explorer.html" class="btn-capsule btn-obsidian">
+                <a href="${PAGE_FILE_MAP.explorer}" class="btn-capsule btn-obsidian">
                   <span>${escapeHtml(t.heroCtaPrimary)}</span>
                   <span class="btn-arrow-circle" aria-hidden="true">
                     <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
@@ -388,7 +397,7 @@
                     </svg>
                   </span>
                 </a>
-                <a href="matrix.html" class="btn-capsule btn-soft">${escapeHtml(t.heroCtaSecondary)}</a>
+                <a href="${PAGE_FILE_MAP.matrix}" class="btn-capsule btn-soft">${escapeHtml(t.heroCtaSecondary)}</a>
               </div>
             </div>
 
@@ -846,7 +855,7 @@
     t.treeNodes.forEach((n) => {
       if (n.type === "folder") return;
       if (!q || n.label.toLowerCase().includes(q) || n.location.toLowerCase().includes(q)) {
-        items.push({ href: `explorer.html?node=${encodeURIComponent(n.id)}`, label: n.label, meta: n.location });
+        items.push({ href: `${PAGE_FILE_MAP.explorer}?node=${encodeURIComponent(n.id)}`, label: n.label, meta: n.location });
       }
     });
 

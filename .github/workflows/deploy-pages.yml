@@ -30,7 +30,8 @@ jobs:
       - name: Stage static site
         run: |
           mkdir -p _site
-          cp *.html _site/
+          cp index.html _site/
+          cp -R pages _site/pages
           cp -R assets _site/assets
           cp README.md AGENTS.md _site/
           cp -R docs _site/docs

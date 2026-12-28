@@ -1,16 +1,28 @@
 :root {
+  /* 60% Pure Canvas */
   --bg-canvas: #ffffff;
-  --bg-glass: rgba(255, 255, 255, 0.62);
-  --bg-glass-strong: rgba(255, 255, 255, 0.74);
+
+  /* 30% Liquid Glass & Obsidian Surfaces */
+  --bg-glass: rgba(255, 255, 255, 0.72);
+  --bg-glass-strong: rgba(255, 255, 255, 0.86);
   --bg-control: rgba(20, 21, 26, 0.05);
 
-  /* Balanced colorful translucent pastels + Apple Liquid Glass glow */
-  --pastel-lavender: rgba(226, 218, 255, 0.78);
-  --pastel-peach: rgba(255, 226, 200, 0.8);
-  --pastel-mint: rgba(204, 245, 222, 0.78);
-  --pastel-butter: rgba(250, 244, 194, 0.82);
-  --pastel-pink: rgba(253, 218, 235, 0.78);
-  --pastel-sky: rgba(206, 234, 255, 0.8);
+  /* 10% Official Coolors Palette: ffbe0b - fb5607 - ff006e - 8338ec - 3a86ff */
+  /* Hierarchy: Blue (primary) > Violet (secondary) > Pink (semantic) > Yellow (light) > Orange (minimal) */
+  --c-blue: #3a86ff;
+  --c-violet: #8338ec;
+  --c-pink: #ff006e;
+  --c-yellow: #ffbe0b;
+  --c-orange: #fb5607;
+
+  /* Restrained translucent surface tints derived strictly from the 5 Coolors hues */
+  --pastel-blue: rgba(58, 134, 255, 0.11);
+  --pastel-lavender: rgba(131, 56, 236, 0.1);
+  --pastel-pink: rgba(255, 0, 110, 0.07);
+  --pastel-butter: rgba(255, 190, 11, 0.11);
+  --pastel-peach: rgba(251, 86, 7, 0.075);
+  --pastel-sky: rgba(58, 134, 255, 0.085);
+  --pastel-mint: rgba(58, 134, 255, 0.095);
 
   --obsidian: #18181b;
   --obsidian-soft: #26262b;
@@ -22,43 +34,45 @@
   --ink-tertiary: #757b8e;
   --ink-inverse: #ffffff;
 
-  --accent: #6d28d9;
-  --accent-blue: #0066ff;
-  --accent-coral: #e11d48;
-  --accent-mint: #059669;
-  --accent-amber: #d97706;
-  --accent-lavender: #c4b5fd;
+  --accent: var(--c-blue);
+  --accent-blue: var(--c-blue);
+  --accent-coral: var(--c-pink);
+  --accent-mint: var(--c-blue);
+  --accent-amber: var(--c-yellow);
+  --accent-orange: var(--c-orange);
+  --accent-lavender: var(--c-violet);
 
-  --tier-mandatory: #18181b;
-  --tier-recommended: #0066ff;
+  --tier-mandatory: var(--c-pink);
+  --tier-recommended: var(--c-blue);
   --tier-optional: #757b8e;
 
   --sep-subtle: rgba(20, 21, 26, 0.065);
 
-  --glass-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+  /* Thin, subtle Apple Liquid Glass rim + whisper-soft glow */
+  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
   --shadow-float:
     var(--glass-rim),
-    0 6px 0 rgba(20, 21, 26, 0.045),
-    0 22px 50px -14px rgba(109, 40, 217, 0.14),
-    0 12px 28px -10px rgba(0, 102, 255, 0.1);
+    0 5px 0 rgba(20, 21, 26, 0.04),
+    0 16px 36px -16px rgba(58, 134, 255, 0.09),
+    0 8px 20px -12px rgba(131, 56, 236, 0.06);
   --shadow-float-hover:
-    inset 0 2px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
-    0 9px 0 rgba(20, 21, 26, 0.06),
-    0 30px 62px -14px rgba(109, 40, 217, 0.2),
-    0 14px 34px -10px rgba(0, 102, 255, 0.13);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+    0 8px 0 rgba(20, 21, 26, 0.055),
+    0 22px 46px -16px rgba(58, 134, 255, 0.13),
+    0 10px 26px -12px rgba(131, 56, 236, 0.09);
   --shadow-float-sm:
     var(--glass-rim),
-    0 4px 0 rgba(20, 21, 26, 0.035),
-    0 12px 28px -10px rgba(109, 40, 217, 0.09);
+    0 3px 0 rgba(20, 21, 26, 0.035),
+    0 10px 22px -12px rgba(58, 134, 255, 0.07);
   --shadow-obsidian:
-    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
     0 6px 0 rgba(0, 0, 0, 0.2),
-    0 20px 40px -12px rgba(24, 24, 27, 0.32);
+    0 16px 32px -12px rgba(24, 24, 27, 0.28);
   --shadow-thumb:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
     0 2px 0 rgba(20, 21, 26, 0.05),
-    0 6px 14px rgba(20, 21, 26, 0.08);
+    0 4px 10px rgba(20, 21, 26, 0.07);
 
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Source Sans 3", "Segoe UI", sans-serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Source Sans 3", "Segoe UI", sans-serif;
@@ -77,19 +91,20 @@
 
 [data-theme="dark"] {
   --bg-canvas: #000000;
-  --bg-glass: rgba(24, 26, 36, 0.58);
-  --bg-glass-strong: rgba(28, 31, 43, 0.74);
+  --bg-glass: rgba(20, 22, 30, 0.68);
+  --bg-glass-strong: rgba(26, 28, 38, 0.82);
   --bg-control: rgba(255, 255, 255, 0.085);
 
-  --pastel-lavender: rgba(56, 46, 102, 0.72);
-  --pastel-peach: rgba(78, 52, 34, 0.72);
-  --pastel-mint: rgba(28, 70, 54, 0.72);
-  --pastel-butter: rgba(68, 64, 30, 0.74);
-  --pastel-pink: rgba(78, 38, 64, 0.72);
-  --pastel-sky: rgba(30, 62, 92, 0.72);
+  --pastel-blue: rgba(58, 134, 255, 0.19);
+  --pastel-lavender: rgba(131, 56, 236, 0.19);
+  --pastel-pink: rgba(255, 0, 110, 0.15);
+  --pastel-butter: rgba(255, 190, 11, 0.13);
+  --pastel-peach: rgba(251, 86, 7, 0.13);
+  --pastel-sky: rgba(58, 134, 255, 0.16);
+  --pastel-mint: rgba(58, 134, 255, 0.17);
 
-  --obsidian: #16171d;
-  --obsidian-soft: #23242e;
+  --obsidian: #15161c;
+  --obsidian-soft: #22232c;
   --obsidian-ink: #ffffff;
   --obsidian-muted: #b4b7c2;
 
@@ -98,31 +113,32 @@
   --ink-tertiary: #8e96ad;
   --ink-inverse: #000000;
 
-  --accent: #c4b5fd;
+  --accent: #60a5fa;
   --accent-blue: #60a5fa;
-  --accent-coral: #fb7185;
-  --accent-mint: #34d399;
-  --accent-amber: #fbbf24;
-  --accent-lavender: #c4b5fd;
+  --accent-coral: #ff4d94;
+  --accent-mint: #60a5fa;
+  --accent-amber: #ffbe0b;
+  --accent-orange: #fb5607;
+  --accent-lavender: #a78bfa;
 
-  --tier-mandatory: #f5f7fb;
+  --tier-mandatory: #ff4d94;
   --tier-recommended: #60a5fa;
   --tier-optional: #9ca3b8;
 
   --sep-subtle: rgba(255, 255, 255, 0.09);
 
-  --glass-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
   --shadow-float:
     var(--glass-rim),
     0 6px 0 rgba(0, 0, 0, 0.5),
-    0 24px 54px -12px rgba(109, 40, 217, 0.22),
-    0 12px 30px -10px rgba(0, 102, 255, 0.14);
+    0 18px 42px -14px rgba(58, 134, 255, 0.13),
+    0 10px 24px -12px rgba(131, 56, 236, 0.1);
   --shadow-float-hover:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.24),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
-    0 10px 0 rgba(0, 0, 0, 0.58),
-    0 32px 66px -12px rgba(109, 40, 217, 0.3),
-    0 14px 36px -10px rgba(0, 102, 255, 0.2);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 9px 0 rgba(0, 0, 0, 0.58),
+    0 24px 52px -14px rgba(58, 134, 255, 0.18),
+    0 12px 28px -12px rgba(131, 56, 236, 0.14);
   --shadow-float-sm:
     var(--glass-rim),
     0 4px 0 rgba(0, 0, 0, 0.48),
@@ -262,45 +278,49 @@ body {
 .ambient-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(100px);
-  opacity: 0.72;
+  filter: blur(115px);
+  opacity: 0.34;
   will-change: transform;
 }
 
 .orb-1 {
-  width: 580px;
-  height: 580px;
-  top: -170px;
-  left: 8%;
-  background: radial-gradient(circle, rgba(167, 139, 250, 0.34) 0%, rgba(96, 165, 250, 0.16) 48%, rgba(167, 139, 250, 0) 74%);
+  width: 560px;
+  height: 560px;
+  top: -190px;
+  left: 10%;
+  background: radial-gradient(circle, rgba(58, 134, 255, 0.28) 0%, rgba(131, 56, 236, 0.12) 48%, rgba(58, 134, 255, 0) 74%);
 }
 
 .orb-2 {
-  width: 560px;
-  height: 560px;
-  top: 22%;
-  right: -130px;
-  background: radial-gradient(circle, rgba(251, 146, 60, 0.25) 0%, rgba(244, 114, 182, 0.2) 48%, rgba(244, 114, 182, 0) 74%);
+  width: 520px;
+  height: 520px;
+  top: 24%;
+  right: -150px;
+  background: radial-gradient(circle, rgba(131, 56, 236, 0.2) 0%, rgba(255, 0, 110, 0.1) 50%, rgba(131, 56, 236, 0) 74%);
 }
 
 .orb-3 {
-  width: 540px;
-  height: 540px;
-  bottom: -160px;
-  left: 30%;
-  background: radial-gradient(circle, rgba(52, 211, 153, 0.24) 0%, rgba(250, 204, 21, 0.18) 48%, rgba(52, 211, 153, 0) 74%);
+  width: 480px;
+  height: 480px;
+  bottom: -180px;
+  left: 34%;
+  background: radial-gradient(circle, rgba(255, 190, 11, 0.16) 0%, rgba(251, 86, 7, 0.07) 48%, rgba(255, 190, 11, 0) 74%);
+}
+
+[data-theme="dark"] .ambient-orb {
+  opacity: 0.28;
 }
 
 [data-theme="dark"] .orb-1 {
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.3) 0%, rgba(37, 99, 235, 0.16) 48%, rgba(124, 58, 237, 0) 74%);
+  background: radial-gradient(circle, rgba(58, 134, 255, 0.28) 0%, rgba(131, 56, 236, 0.14) 48%, rgba(58, 134, 255, 0) 74%);
 }
 
 [data-theme="dark"] .orb-2 {
-  background: radial-gradient(circle, rgba(255, 92, 77, 0.22) 0%, rgba(236, 72, 153, 0.2) 48%, rgba(236, 72, 153, 0) 74%);
+  background: radial-gradient(circle, rgba(131, 56, 236, 0.22) 0%, rgba(255, 0, 110, 0.12) 50%, rgba(131, 56, 236, 0) 74%);
 }
 
 [data-theme="dark"] .orb-3 {
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(245, 158, 11, 0.16) 48%, rgba(16, 185, 129, 0) 74%);
+  background: radial-gradient(circle, rgba(255, 190, 11, 0.14) 0%, rgba(251, 86, 7, 0.08) 48%, rgba(255, 190, 11, 0) 74%);
 }
 
 /* Core Liquid Glass Surface (Transparent + Soft Glow, Zero Borders) */
@@ -420,9 +440,9 @@ body {
 
 .rail-item[aria-current="location"],
 .rail-item[aria-current="page"] {
-  background: var(--accent-lavender);
-  color: #14151a;
-  box-shadow: 0 4px 16px rgba(167, 139, 250, 0.45);
+  background: var(--c-blue);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(58, 134, 255, 0.35);
 }
 
 .rail-tooltip {
@@ -696,7 +716,7 @@ body {
 .read-progress-bar {
   height: 100%;
   width: 0;
-  background: linear-gradient(90deg, var(--accent-lavender), var(--accent-blue), var(--accent-coral), var(--accent-amber));
+  background: linear-gradient(90deg, var(--c-blue), var(--c-violet), var(--c-pink), var(--c-yellow), var(--c-orange));
   transition: width 90ms linear;
 }
 
@@ -716,11 +736,11 @@ body {
   padding-bottom: 48px;
 }
 
-/* Tino Asymmetric Hero Bento (2fr : 1fr) */
+/* Golden Ratio Hero Bento (1.618fr : 1fr) */
 .hero-bento {
   display: grid;
-  grid-template-columns: minmax(0, 1.95fr) minmax(300px, 1fr);
-  gap: 26px;
+  grid-template-columns: minmax(0, 1.618fr) minmax(300px, 1fr);
+  gap: 24px;
   align-items: stretch;
 }
 
@@ -837,10 +857,10 @@ body {
   gap: 10px;
 }
 
-.pillar-card:nth-child(1) { background: var(--pastel-lavender); }
-.pillar-card:nth-child(2) { background: var(--pastel-peach); }
-.pillar-card:nth-child(3) { background: var(--pastel-mint); }
-.pillar-card:nth-child(4) { background: var(--pastel-sky); }
+.pillar-card:nth-child(1) { background: var(--pastel-blue); }
+.pillar-card:nth-child(2) { background: var(--pastel-lavender); }
+.pillar-card:nth-child(3) { background: var(--pastel-pink); }
+.pillar-card:nth-child(4) { background: var(--pastel-butter); }
 
 .pillar-head {
   display: flex;
@@ -1050,11 +1070,11 @@ body {
   max-width: 70ch;
 }
 
-/* Section 2: Explorer (Dark Obsidian Tree + Glossy Inspector) */
+/* Section 2: Explorer (12-col 4:8 ratio = 1:2) */
 .explorer-shell {
   display: grid;
-  grid-template-columns: 310px minmax(0, 1fr);
-  gap: 26px;
+  grid-template-columns: minmax(280px, 4fr) minmax(0, 8fr);
+  gap: 24px;
   align-items: start;
 }
 
@@ -1102,8 +1122,8 @@ body {
 }
 
 .tree-item[aria-selected="true"] {
-  background: var(--accent-lavender);
-  color: #14151a;
+  background: var(--c-blue);
+  color: #ffffff;
   font-weight: 700;
 }
 
@@ -1358,13 +1378,13 @@ body {
   line-height: 1.65;
 }
 
-/* Section 4: Sticky Split Scroll-Driven Planning Journey */
+/* Section 4: Sticky Split Scroll-Driven Planning Journey (12-col 5:7 ratio) */
 .sticky-planning-layout {
   display: grid;
-  grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.35fr);
-  gap: 30px;
+  grid-template-columns: minmax(280px, 5fr) minmax(0, 7fr);
+  gap: 28px;
   align-items: start;
-  margin-bottom: 30px;
+  margin-bottom: 28px;
 }
 
 .planning-sticky-stage {
@@ -1443,10 +1463,10 @@ body {
   transition: transform 280ms var(--ease-apple), box-shadow 260ms var(--ease-apple);
 }
 
-.sequence-item:nth-child(1) { background: var(--pastel-lavender); }
-.sequence-item:nth-child(2) { background: var(--pastel-peach); }
-.sequence-item:nth-child(3) { background: var(--pastel-sky); }
-.sequence-item:nth-child(4) { background: var(--pastel-mint); }
+.sequence-item:nth-child(1) { background: var(--pastel-blue); }
+.sequence-item:nth-child(2) { background: var(--pastel-lavender); }
+.sequence-item:nth-child(3) { background: var(--pastel-butter); }
+.sequence-item:nth-child(4) { background: var(--pastel-peach); }
 
 .sequence-item.is-current {
   transform: translateX(6px);
@@ -1569,10 +1589,10 @@ body {
   max-width: 72ch;
 }
 
-/* Section 6: Skills Bento (2:1) */
+/* Section 6: Skills Bento (12-col 8:4 = exact 2:1 ratio) */
 .bento-skills {
   display: grid;
-  grid-template-columns: 1.8fr 1fr;
+  grid-template-columns: minmax(0, 8fr) minmax(280px, 4fr);
   gap: 24px;
   margin-bottom: 24px;
 }
@@ -1739,8 +1759,8 @@ body {
 
 .dock-item[aria-current="location"],
 .dock-item[aria-current="page"] {
-  background: var(--accent-lavender);
-  color: #14151a;
+  background: var(--c-blue);
+  color: #ffffff;
 }
 
 /* Mobile Drawer */
