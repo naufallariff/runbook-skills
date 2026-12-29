@@ -1,37 +1,35 @@
-# Product Requirements Document (PRD) — Runbook Skills
+# Product Requirements Document (PRD)
 
-## 1. Objective
+## 1. Purpose
 
-Provide a clear, practical reference repository and interactive documentation site that teaches engineers and builders how to structure a software repository and plan a web or mobile application in the Agentic AI era.
+`runbook-skills` is a practical reference repository and static learning site that helps developers structure a codebase, plan a project, and manage reusable skills for AI coding agents.
 
-## 2. Target Audience
+## 2. Target Users
 
-- Developers onboarding to AI-assisted software engineering (Codex, Claude Code, Cursor, Antigravity, and similar agent hosts).
-- Builders starting a new web or app project who need an unambiguous folder layout and planning sequence before writing code.
-- Teams standardizing `AGENTS.md`, planning docs (`docs/`), operational rules (`.agents/`), and reusable skills (`skills/`).
+- Developers starting out with AI coding agents (Codex, Claude Code, Cursor, Antigravity, and similar tools).
+- Builders setting up a new web or app repository who want a clear folder layout and planning sequence before writing code.
+- Teams standardizing `AGENTS.md`, `.agents/` rules, `docs/` planning files, and reusable `skills/`.
 
-## 3. Core Learning Curriculum
+## 3. Curriculum Scope
 
-The five lessons serve builders setting up their first repository and teams preparing to delegate work.
+The dashboard teaches five core modules:
 
-1. Explore files and compare AGENTS.md with host-specific instructions.
-2. Plan a project, identify source documents and compare overlapping responsibilities.
-3. Check which documents apply to the current project stage.
-4. Follow the GitHub release workflow.
-5. Organize folders, skills and configuration, delegate with an orchestrator and distinguish context from persistent memory. Explore image and video interpretation as optional reading.
+1. **Repository Layout**: Explore a clean repo tree and compare `AGENTS.md` with host-specific instruction files.
+2. **Project Planning**: Follow a practical document sequence and understand overlapping planning concepts.
+3. **Requirements Matrix**: See which documents matter at each project stage (`All`, `MVP`, `Production`, `Team`).
+4. **GitHub Deployment**: Step-by-step static publishing workflow using GitHub Actions and GitHub Pages.
+5. **Agentic Management**: Folder architecture, orchestrator/worker delegation, context vs. persistent memory, and optional visual-input concepts.
 
 ## 4. Functional Requirements
 
-- Start in English and support Indonesian. Animate changing text in place while retaining the current selection. Honor reduced motion.
-- **Zero-dependency static web app**: Pure HTML, CSS, and vanilla JavaScript ready for local preview and GitHub Pages.
-- **Learning dashboard** — Use a full-width, compact layout, persistent desktop navigation, a mobile dock with accessible names, file search, copyable examples, bookmarks and explicit completion. Offer light and dark themes with reduced-motion support.
-- **Navigation** — A taller header holds the brand, search, language and theme. The floating rail contains Home, Modules and Saved, with GitHub and the shop anchored independently at lower left. On phones keep only Home, Modules and Saved in a centered bottom dock.
-- **Search** — A round trigger expands on hover. A click or keyboard shortcut opens an input with debounced suggestions and a blurred backdrop. Allow partial words and typos, preview the selected result on wide screens, and let readers remove recent destinations. Support arrow keys, Enter, Delete and Escape.
-- **Requirements** — Preserve all ten documents in order. Show the selected stage with both color and a check or minus symbol. The MVP stage uses four rows and Production uses eight. All and Team show all ten as active.
-- **Active skill catalog** — Match the local design catalog. Offer a separate gallery from Home with local search, task filter and a detail page with localized instructions and a source link. Browsing preserves learning progress. Keep the README installation example independent of catalog size.
+- **Bilingual experience**: Default to English (`en`) with a complete Indonesian (`id`) toggle that preserves the user's current view and selection.
+- **Zero-dependency static site**: Pure HTML, CSS, and vanilla JavaScript that works offline from a local checkout and deploys cleanly to GitHub Pages.
+- **Learning controls**: Bookmarks, explicit lesson completion (never auto-completed on page visit), resume next unfinished lesson, copyable commands, and light/dark themes.
+- **Search**: Fast local search across modules, repository files, skills, and actions, with typo tolerance and full keyboard navigation.
+- **Independent Skills Gallery**: Browse, search, and filter repository skills by task (`build` / `review`), view per-skill installation instructions, and keep gallery browsing separate from lesson progress.
 
-## 5. Non-Goals
+## 5. Out of Scope
 
-- No backend server, authentication, or database.
-- No framework build step required to read or deploy the documentation.
-- No promotional copy, fake metrics, or vendor lock-in to a single AI IDE.
+- Backend servers, databases, or user accounts.
+- Frontend frameworks or build pipelines required to run the site.
+- Vendor lock-in to a single AI editor or promotional filler content.

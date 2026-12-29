@@ -1,10 +1,12 @@
-# runbook-skills — konteks ringkas
+# runbook-skills — Project Context
 
-Root: `C:/dev/apps/product-selling/skill-labs-project/runbook-skills`.
-Runbook Skills adalah dasbor belajar statis EN/ID dengan lima modul dan galeri skill desain lokal yang terpisah dari progres belajar. Buka `index.html` langsung. Rute lama di `pages/` tetap berlaku.
-Arah desain mengikuti `docs/design.md`. Ikon buku, navigasi mengambang, pencarian dengan koreksi dan pratinjau, dan tampilan tiap modul berlaku untuk situs ini. Panduan desain yang bisa dipakai lintas proyek tetap ada di `skills/design/`.
-Daftarkan setiap skill desain di kedua bahasa dalam `assets/content.js`. README cukup memuat satu contoh instalasi untuk seluruh katalog.
-Indeks lokal: `README.md`; ikuti AGENTS.md/aturan/workflow existing. PRD/SRS/design/roadmap/state tetap internal proyek.
-Global source: `C:/knowledge/Obsidian-Vault/01-global/agent-context/bootstrap.md`. Skill `atomic-delivery` untuk perubahan kode; bukan izin publish/install/deploy. Jangan memilih varian lain dari nama mirip.
-
-HARD DENY: tidak membaca .env*, auth/credentials/token store/private key atau dependency/build/cache/.git contents. Mulai maksimal 1–3 dokumen, jangan scan seluruh proyek. Perintah build/test harus ditemukan dari manifest; belum dijalankan setup ini.
+- **Project root**: `C:/dev/apps/product-selling/skill-labs-project/runbook-skills`
+- **Summary**: Static bilingual (EN/ID) learning dashboard covering repository structure, project planning, and AI agent workflows, paired with a catalog of reusable design skills under `skills/design/`.
+- **How to open**: Open `index.html` directly in a browser (no build step). Legacy routes under `pages/*.html` remain as compatibility redirects.
+- **Local references**:
+  - `AGENTS.md` — repository map and reading order.
+  - `.agents/rules.md` & `.agents/workflow.md` — agent rules and execution workflow.
+  - `docs/` — PRD, technical specification, design guide, and project progress (internal project docs).
+- **Catalog rule**: Register every skill under `skills/design/<slug>/` in both `en` and `id` inside `assets/content.js`. Keep `README.md` limited to a single generic installation example.
+- **Global source**: `C:/knowledge/Obsidian-Vault/01-global/agent-context/bootstrap.md` (follow `atomic-delivery` for code changes; do not install, publish, or deploy without explicit instruction).
+- **Hard deny**: Never inspect `.env*`, credentials/tokens, or private keys, and never traverse `node_modules`, `dist`, `build`, `cache`, `archive`, or `.git` contents. Start with 1–3 relevant documents only.

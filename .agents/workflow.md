@@ -1,39 +1,38 @@
 # Agent Workflow
 
-Standard execution loop for planning, building, verifying, and shipping changes in `runbook-skills`.
+Standard loop for planning, implementing, verifying, and shipping changes in `runbook-skills`.
 
-## Phase 1 — Orient
+## 1. Orient
 
 1. Read `AGENTS.md` and `.agents/rules.md`.
-2. Check `docs/progress.md` to confirm current milestones and active scope.
-3. Read only the specific `docs/` file relevant to the task (`prd.md`, `design.md`, or `spec.md`).
+2. Check `docs/progress.md` to see the current status and active scope.
+3. Read only the `docs/` file relevant to the task (`prd.md`, `design.md`, or `spec.md`).
 
-## Phase 2 — Plan & Contract
+## 2. Plan
 
-1. State the exact files to create or modify before editing.
-2. For UI or content changes, verify bilingual parity (EN + ID) and design token compliance against `docs/design.md`.
-3. For skill or validator changes, confirm frontmatter and directory contracts in `docs/spec.md`.
+1. Identify the exact files to create or edit before making changes.
+2. For UI or copy changes, check bilingual parity (`en` + `id`) and `docs/design.md`.
+3. For skill changes, confirm folder structure and frontmatter rules in `docs/spec.md`.
 
-## Phase 3 — Implement in Small Slices
+## 3. Implement
 
-1. Apply focused, atomic edits per concern (docs, assets, layout, interactivity, CI).
-2. Keep HTML semantic, CSS token-driven, and JS modular without external runtime dependencies.
-3. Update `docs/progress.md` and `CHANGELOG.md` whenever user-visible behavior changes.
+1. Make small, focused edits per concern (docs, assets, UI, or skills).
+2. Keep HTML semantic, CSS token-based, and JavaScript dependency-free.
+3. Update `docs/progress.md` and `CHANGELOG.md` when user-visible behavior changes.
 
-## Phase 4 — Verify
+## 4. Verify
 
-1. Inspect `git -C runbook-skills status -s` and `git -C runbook-skills diff --stat`.
-2. Run skill validation when Node.js 22+ is available:
+1. Inspect `git status -s` and `git diff --stat` to confirm only intended files changed.
+2. Run automated checks with Node.js 22+:
    ```sh
    node --test scripts/dashboard.test.mjs scripts/validate-skills.test.mjs
    node scripts/validate-skills.mjs
    ```
-3. Check 1920, 1440, 900, 375 and 320 px in EN and ID, both themes and reduced motion. Check the continuous rail, moving dot, desktop-only links and centered three-item mobile dock. Test search hover, typo correction, arrow keys, instant Enter, recent removal, dismissal, focus return and empty results. Verify language changes retain selection.
-4. Confirm the catalog matches the local design directories in both languages. With extra in-memory entries, confirm Home stays bounded and the selected package has the only install command.
-5. Check all five modules, the independent gallery with search and filters, and all seven legacy URLs. For the requirements table, expect 10, 4, 8 and 10 active rows in All, MVP, Production and Team. Verify that ten rows stay visible and progress changes only by explicit action.
+3. Preview `index.html` across desktop, tablet, and mobile widths in both `EN` and `ID`, light and dark themes, and reduced-motion mode.
+4. Confirm navigation, search, bookmarks, explicit progress tracking, legacy `pages/*.html` redirects, and skill installation commands work as expected.
 
-## Phase 5 — Release & Deploy (only with explicit authorization)
+## 5. Release (Only When Requested)
 
-1. Commit with Conventional Commits (`feat:`, `docs:`, `fix:`, `chore:`).
+1. Commit changes with a clear Conventional Commit message (`feat:`, `docs:`, `fix:`, `chore:`).
 2. Push to `origin main` (`https://github.com/naufallariff/runbook-skills`).
-3. GitHub Actions automatically runs validation and deploys the static learning platform to GitHub Pages via `.github/workflows/deploy-pages.yml`.
+3. Confirm GitHub Actions runs skill validation and deploys the static site via `.github/workflows/deploy-pages.yml`.
