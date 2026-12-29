@@ -1,8 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" fill="none" role="img" aria-label="Runbook">
-  <rect x="2" y="4" width="40" height="40" rx="10" fill="#1D1D1F"/>
-  <path d="M13 14.5C13 13.6716 13.6716 13 14.5 13H24.5C28.0899 13 31 15.9101 31 19.5C31 22.1897 29.3665 24.4981 27.0378 25.4834L31.4 33.2C31.7165 33.7599 31.312 34.45 30.6691 34.45H27.3212C26.9041 34.45 26.5194 34.2248 26.3155 33.861L22.55 27.15H17.5V33.6C17.5 34.0694 17.1194 34.45 16.65 34.45H13.85C13.3806 34.45 13 34.0694 13 33.6V14.5Z" fill="#FFFFFF"/>
-  <path d="M17.5 17.2V23.1H24.2C25.9121 23.1 27.2 21.8621 27.2 20.15C27.2 18.4379 25.9121 17.2 24.2 17.2H17.5Z" fill="#1D1D1F"/>
-  <circle cx="33.5" cy="12.5" r="3.5" fill="#0071E3"/>
-  <text x="54" y="29" fill="#1D1D1F" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', sans-serif" font-size="20" font-weight="600" letter-spacing="-0.03em">Runbook</text>
-  <text x="142" y="29" fill="#6E6E73" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', sans-serif" font-size="20" font-weight="400" letter-spacing="-0.02em">Skills</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 168" role="img" aria-labelledby="title">
+  <title id="title">Runbook Skills</title>
+  <rect width="760" height="168" rx="46" fill="#1b1a23"/>
+  <g fill="none" stroke="#4a475e" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 10">
+    <path d="M-8 126Q55 153 65 80T123 -5M623 179Q638 115 700 115T778 58"/>
+  </g>
+  <g transform="translate(92 84) rotate(-8) scale(1.75) translate(-32 -32)">
+    <rect x="1" y="1" width="62" height="62" rx="20" fill="#c4b5ff"/>
+    <g stroke="#191727" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#70d8c1" d="M8 20q12-6 24 1 12-7 24-1v29q-12-4-24 3-12-7-24-3Z"/>
+      <path fill="#fff9e8" d="M11 15q11-5 21 2 10-7 21-2v29q-12-3-21 4-9-7-21-4Z"/>
+      <path fill="#ff865d" d="M40 13v12l4-3 4 2V12Z" stroke-width="2"/>
+      <path d="M21 28v4m21-3v3" stroke-width="4"/>
+      <path d="M27 35q5 7 10 0" fill="none"/>
+    </g>
+  </g>
+  <text x="177" y="107" font-family="Segoe UI,Arial,sans-serif" font-size="72" font-weight="750" letter-spacing="-3.2" fill="#fff">Runbook <tspan fill="#c4b5ff">Skills</tspan></text>
+  <path d="M493 123Q551 112 623 121Q564 122 493 129Z" fill="#ffb785"/>
+  <g stroke="#191727" stroke-width="3.5" stroke-linejoin="round">
+    <path fill="#ffe699" d="M687 33q1 27 27 29-26 3-27 29-4-25-30-29 26-3 30-29Z"/>
+    <path fill="#acf0d6" d="M720 82q1 13 14 15-13 1-14 15-2-14-15-15 13-2 15-15Z"/>
+    <circle cx="659" cy="103" r="6" fill="#ffbedc"/>
+  </g>
 </svg>

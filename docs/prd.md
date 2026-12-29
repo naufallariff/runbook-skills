@@ -12,23 +12,23 @@ Provide a clear, practical reference repository and interactive documentation si
 
 ## 3. Core Learning Curriculum
 
-The learning platform must explain, compare, and provide copy-ready examples for:
+The five lessons serve builders setting up their first repository and teams preparing to delegate work.
 
-1. **Repository Structure in the Agentic AI Era**: Interactive directory explorer showing where each file belongs and why.
-2. **Entrypoints (`AGENTS.md` vs `CLAUDE.md`)**: Why `AGENTS.md` lives at the root, how host-specific files like `CLAUDE.md` relate to it, and how to avoid instruction drift.
-3. **Planning Documents (`PRD` vs `Plan`, `Spec`, `DESIGN.md`)**: Distinct responsibilities, standard file locations, and how they feed into agent execution.
-4. **Governance & Execution (`Rules` vs `Constitution`, `Workflow`)**: How overlapping terms map to concrete files in `.agents/`.
-5. **Tracking (`Progress` / `Roadmap` vs `Tasks`)**: How to keep execution state lightweight and verifiable without bloated ticket mirrors.
-6. **Reusable Capabilities (`Skills`)**: What a skill actually is (not a disposable prompt, but a structured, triggerable procedure with constraints, references, scripts, and templates) and how `orrerykit-ui-design` demonstrates it.
-7. **Requirement Matrix (Mandatory vs Recommended vs Optional)**: Clear guidance by project scale (Prototype, Production Solo, Team/Org).
-8. **GitHub Deployment Guide**: Step-by-step instructions to connect, validate, and publish on GitHub Pages.
+1. Explore files and compare AGENTS.md with host-specific instructions.
+2. Plan a project, identify source documents and compare overlapping responsibilities.
+3. Check which documents apply to the current project stage.
+4. Follow the GitHub release workflow.
+5. Organize folders, skills and configuration, delegate with an orchestrator and distinguish context from persistent memory. Explore image and video interpretation as optional reading.
 
 ## 4. Functional Requirements
 
-- **Bilingual (EN / ID)**: English as default language; instant toggle to formal, concise Indonesian without page reload.
+- Start in English and support Indonesian. Animate changing text in place while retaining the current selection. Honor reduced motion.
 - **Zero-dependency static web app**: Pure HTML, CSS, and vanilla JavaScript ready for local preview and GitHub Pages.
-- **Apple-style documentation shell**: Frosted top navbar, persistent collapsible sidebar with scroll-spy, structured reading flow, interactive tree explorer, comparison matrix, copyable code examples, and keyboard navigation.
-- **Active skill catalog**: Showcase the active skill `skills/design/orrerykit-ui-design/` cleanly while keeping retired skills in git-ignored `archive/`.
+- **Learning dashboard** — Use a full-width, compact layout, persistent desktop navigation, a mobile dock with accessible names, file search, copyable examples, bookmarks and explicit completion. Offer light and dark themes with reduced-motion support.
+- **Navigation** — A taller header holds the brand, search, language and theme. The floating rail contains Home, Modules and Saved, with GitHub and the shop anchored independently at lower left. On phones keep only Home, Modules and Saved in a centered bottom dock.
+- **Search** — A round trigger expands on hover. A click or keyboard shortcut opens an input with debounced suggestions and a blurred backdrop. Allow partial words and typos, preview the selected result on wide screens, and let readers remove recent destinations. Support arrow keys, Enter, Delete and Escape.
+- **Requirements** — Preserve all ten documents in order. Show the selected stage with both color and a check or minus symbol. The MVP stage uses four rows and Production uses eight. All and Team show all ten as active.
+- **Active skill catalog** — Match the local design catalog. Offer a separate gallery from Home with local search, task filter and a detail page with localized instructions and a source link. Browsing preserves learning progress. Keep the README installation example independent of catalog size.
 
 ## 5. Non-Goals
 

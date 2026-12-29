@@ -24,7 +24,11 @@ Non-negotiable constraints for any agent or contributor editing `runbook-skills`
 
 ## 4. UI & Motion Discipline
 
-- Follow the Apple-inspired documentation layout defined in `docs/design.md` and `skills/design/orrerykit-ui-design/rules/do-and-dos-desain.md`.
+- Follow the illustrated dashboard in `docs/design.md` and the interaction guidance in `skills/design/orrerykit-ui-design/rules/do-and-dos-desain.md`.
+- Keep the floating navigation distinct from the header. Use the mobile dock for small screens. Keep search usable by touch and keyboard without hover.
+- Use the book icon for the tab and header. Place GitHub and the shop at lower left on desktop only. Center the three mobile destinations. Keep Home previews bounded and render one selected skill guide.
+- Keep recent search destinations local and removable. Preserve the selected lesson and examples across language changes.
+- Preserve the different lesson layouts. Preserve all ten requirement records in the table and expandable layouts. Gallery search and installation are independent of the five lessons.
 - No eyebrow kickers above headings, no decorative status pills on cards, no card-inside-card nesting, and no visible native scrollbars.
 - Never use `transition: all`, `100vw`, or unstyled native `<select>` / checkbox controls.
 - Every motion transition must be interruptible and respect `@media (prefers-reduced-motion: reduce)`.

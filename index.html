@@ -1,17 +1,30 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Overview — Runbook</title>
-  <meta name="description" content="Repository layout and initial planning studio for the Agentic AI era." />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Learn to structure a repository for coding agents, plan a project, and use the design skills in Runbook.">
+  <script>
+    // Set the canvas before the browser can paint a different theme.
+    const html = document.documentElement;
+    let preference;
+    try { preference = localStorage.getItem('runbook-theme'); } catch {}
+    html.dataset.theme = ['light','dark'].includes(preference) ? preference :
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    html.style.colorScheme = html.dataset.theme;
+  </script>
+  <title>Runbook Skills · Learn to build with AI agents</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
-<body data-page="overview">
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header></header>
+  <aside class="rail"></aside>
+  <main id="main" tabindex="-1"></main>
+  <dialog aria-labelledby="searchTitle"></dialog>
+  <div role="status"></div>
+  <noscript>Enable JavaScript to use Runbook. Aktifkan JavaScript untuk menggunakan Runbook.</noscript>
   <script src="assets/content.js"></script>
   <script src="assets/app.js"></script>
 </body>

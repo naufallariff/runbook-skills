@@ -1,183 +1,68 @@
-﻿<p align="center">
-  <img src="assets/logo.svg" alt="Runbook Skills" width="240" />
-</p>
-
-<h1 align="center">Runbook Skills</h1>
-
 <p align="center">
-  <strong>Agentic AI Repository Architecture, Initial Planning Playbook, and Modular UI Design Skill.</strong><br/>
-  A concise, structured reference repository and bilingual (EN / ID) static learning platform for planning web and app projects with AI coding agents.
+  <img src="assets/logo.svg" alt="Runbook Skills" width="760">
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1d1d1f?style=flat-square" alt="License: MIT" /></a>
-  <a href="#active-skills"><img src="https://img.shields.io/badge/Active_Skills-2-3a86ff?style=flat-square" alt="Active Skills: 2" /></a>
-  <a href="https://agensi.io/creators/naufalarif"><img src="https://img.shields.io/badge/Skills_Store-Agensi.io-ff375f?style=flat-square" alt="Skills Catalog on Agensi.io" /></a>
-  <a href="https://github.com/naufallariff/runbook-skills/actions/workflows/validate-skills.yml"><img src="https://img.shields.io/github/actions/workflow/status/naufallariff/runbook-skills/validate-skills.yml?branch=main&label=CI&style=flat-square" alt="CI" /></a>
-  <a href="https://agentskills.io/specification"><img src="https://img.shields.io/badge/Standard-Agent_Skills-6e6e73?style=flat-square" alt="Agent Skills Standard" /></a>
+  <strong>Build your first AI-ready repository.</strong><br>
+  Five interactive lessons in English and Bahasa Indonesia. Learn how to guide a coding agent, plan a project and reuse skills across projects.
 </p>
 
----
+<p align="center">
+  <a href="https://naufallariff.github.io/runbook-skills/index.html">Start learning</a> ·
+  <a href="https://naufallariff.github.io/runbook-skills/index.html#skills">Browse skills</a> ·
+  <a href="#install-a-skill">Install a skill</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
-## Overview
+## Open the dashboard
 
-`runbook-skills` combines two practical resources in one clean repository:
+[Visit Runbook Skills](https://naufallariff.github.io/runbook-skills/index.html) or open [index.html](index.html) from a local checkout. The lessons run offline without a build step.
 
-1. **Interactive Learning Platform (`index.html`)** — A zero-dependency, Apple-inspired documentation site in **English** and **Bahasa Indonesia** explaining how to structure a repository and plan an application before writing code in the Agentic AI era (`AGENTS.md`, `CLAUDE.md`, `PRD`, `DESIGN.md`, `Spec`, `Rules / Constitution`, `Workflow`, `Progress / Roadmap / Tasks`, and `Skills`).
-2. **Modular Design Skill (`skills/design/orrerykit-ui-design/`)** — A self-contained, reusable UI design skill package with rules, references, scripts, and motion templates.
+- **Home** resumes your next unfinished lesson. Mark lessons complete when you’re ready.
+- **Modules** takes you from repository layout and project planning through requirements, GitHub deployment and [agentic management](https://naufallariff.github.io/runbook-skills/index.html#agentic). Learn when to delegate, how context and memory differ and how a model interprets visual input.
+- **Saved** keeps your bookmarked lessons together. On phones, the bottom bar contains just Home, Modules and Saved.
 
----
+Try searching for `agnets.md` or `plan proj`. Use the arrow keys to preview results on a wide screen and Enter to open one. Select the × beside a recent destination to forget it. Progress, preferences and up to three recent destinations stay in your browser when storage is available.
 
-## Repository Structure
+## Install a skill
 
-```text
-runbook-skills/
-├── AGENTS.md                         # Root entrypoint read by AI coding agents
-├── README.md                         # Public repository overview (this file)
-├── index.html                        # Bilingual (EN / ID) static learning platform
-├── assets/
-│   ├── logo.svg                      # Brand wordmark
-│   ├── favicon.svg                   # Square brand icon
-│   ├── styles.css                    # Apple-style design tokens, layout, and motion
-│   ├── content.js                    # Structured EN & ID curriculum and examples
-│   └── app.js                        # Interactive explorer, tabs, filters, and i18n
-├── .agents/
-│   ├── context.md                    # Short workspace bootstrap context
-│   ├── rules.md                      # Non-negotiable agent rules (constitution)
-│   └── workflow.md                   # Execution and verification loop
-├── docs/
-│   ├── prd.md                        # Product scope, target audience, and non-goals
-│   ├── design.md                     # Visual tokens, typography, layout, and motion
-│   ├── spec.md                       # Technical contract and module architecture
-│   └── progress.md                   # Milestones, current status, and release checklist
-├── skills/
-│   └── design/
-│       ├── orrerykit-ui-design/      # Reusable UI design & motion skill
-│       └── do-and-dos-desain/        # Core UI/UX do-and-don'ts design rules
-├── scripts/
-│   ├── validate-skills.mjs           # Dependency-free repository & skill validator
-│   └── validate-skills.test.mjs      # Validator test suite
-├── .github/workflows/
-│   ├── validate-skills.yml           # CI validation workflow
-│   └── deploy-pages.yml              # GitHub Pages deployment workflow
-└── archive/                          # Local-only archive (git-ignored)
-```
-
----
-
-## Active Skills
-
-| Domain | Skill | Purpose |
-|---|---|---|
-| **design** | [`orrerykit-ui-design`](skills/design/orrerykit-ui-design/SKILL.md) | Design and build distinctive websites, landing pages, shops, dashboards, and interactive products with structured discovery, art direction, responsive composition, and motion choreography. |
-| **design** | [`do-and-dos-desain`](skills/design/do-and-dos-desain/SKILL.md) | Core UI/UX design guardrails: concise visual-first layouts, zero native scrollbars or controls, no decorative pills/eyebrows, precision bento ratios, and reading-pattern hierarchy. |
-
-> Legacy skills from v1.0 are preserved locally inside `archive/` and excluded from version control via `.gitignore`.
-
-### Download & Install Per Skill
-
-#### 1. `orrerykit-ui-design`
-
-**Via Skills CLI (Node.js 22+):**
+Choose a folder in the [design catalog](skills/design/). Its name is the skill identifier. Replace `orrerykit-ui-design` below with your choice, then run the command in your target project with Node.js 22 or later.
 
 ```sh
 npx skills add naufallariff/runbook-skills --skill orrerykit-ui-design
 ```
 
-**Download only this skill folder via Git sparse-checkout:**
+For a ready-to-copy command, [open the skill gallery](https://naufallariff.github.io/runbook-skills/index.html#skills), search or filter by task and select a skill. The detail page includes use cases, source files and Git download steps.
+
+<details>
+<summary>Download with Git or copy a local skill</summary>
+
+Set `skill` once in a POSIX shell to download a folder with its references.
 
 ```sh
+skill=orrerykit-ui-design
 git clone --filter=blob:none --sparse https://github.com/naufallariff/runbook-skills.git
 cd runbook-skills
-git sparse-checkout set skills/design/orrerykit-ui-design
+git sparse-checkout set "skills/design/$skill"
 ```
 
-**Manual copy from a local checkout (PowerShell):**
+From an existing checkout, copy the entire skill folder into your project's host directory. Keep `SKILL.md` and its relative references together.
 
-```powershell
-New-Item -ItemType Directory -Force .agents/skills | Out-Null
-Copy-Item -Recurse ../runbook-skills/skills/design/orrerykit-ui-design .agents/skills/
-```
+- [Codex](https://developers.openai.com/codex/skills/) uses `.agents/skills/`
+- [Claude Code](https://code.claude.com/docs/en/skills) uses `.claude/skills/`
+- [Cursor](https://cursor.com/docs/skills) uses `.cursor/skills/`
 
----
+</details>
 
-#### 2. `do-and-dos-desain`
+## Work on Runbook
 
-**Via Skills CLI (Node.js 22+):**
+The [curriculum](assets/content.js), [interactions](assets/app.js) and [styles](assets/styles.css) live alongside the local illustrations. The [contribution guide](CONTRIBUTING.md) explains how to register a skill in both languages. Run the checks with Node.js 22 or later.
 
 ```sh
-npx skills add naufallariff/runbook-skills --skill do-and-dos-desain
-```
-
-**Download only this skill folder via Git sparse-checkout:**
-
-```sh
-git clone --filter=blob:none --sparse https://github.com/naufallariff/runbook-skills.git
-cd runbook-skills
-git sparse-checkout set skills/design/do-and-dos-desain
-```
-
-**Manual copy from a local checkout (PowerShell):**
-
-```powershell
-New-Item -ItemType Directory -Force .agents/skills | Out-Null
-Copy-Item -Recurse ../runbook-skills/skills/design/do-and-dos-desain .agents/skills/
-```
-
-| Host | Project Destination |
-|---|---|
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/<slug>/` |
-| [Codex CLI](https://developers.openai.com/codex/skills/) | `.agents/skills/<slug>/` |
-| [Cursor](https://cursor.com/docs/skills) | `.cursor/skills/<slug>/` |
-
-### Premium & Complete Skills Catalog
-
-Looking for additional production-ready AI skills and workflows? Browse the full commercial catalog on Agensi.io:
-
-- **Creator Storefront**: [https://agensi.io/creators/naufalarif](https://agensi.io/creators/naufalarif)
-
----
-
-## Learning Platform Preview & GitHub Pages Deploy
-
-### Local Preview
-
-Open `index.html` directly in any modern browser, or serve locally:
-
-```sh
-npx serve .
-# or with Python
-python -m http.server 8080
-```
-
-### Deploy to GitHub Pages
-
-This repository is pre-configured with [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
-
-1. Push your `main` branch to GitHub:
-   ```sh
-   git add .
-   git commit -m "feat: restructure repo and add bilingual agentic planning platform"
-   git push -u origin main
-   ```
-2. Open **Repository Settings → Pages** on GitHub.
-3. Under **Build and deployment → Source**, select **GitHub Actions**.
-4. Every push to `main` automatically deploys the learning platform to:
-   `https://naufallariff.github.io/runbook-skills/`
-
----
-
-## Validation & Contributing
-
-Run the dependency-free checks with Node.js 22+:
-
-```sh
-node --test scripts/validate-skills.test.mjs
+node --test scripts/dashboard.test.mjs scripts/validate-skills.test.mjs
 node scripts/validate-skills.mjs
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md), [CHANGELOG.md](CHANGELOG.md), and [ATTRIBUTION.md](ATTRIBUTION.md) for guidelines, release history, and source references.
+For an HTTP preview, run `python -m http.server 8080` and open the local address shown by Python. The [Pages workflow](.github/workflows/deploy-pages.yml) handles publishing when GitHub Actions is enabled as the Pages source.
 
-## License
-
-MIT License — see [LICENSE](LICENSE).
+[Agent guide](AGENTS.md) · [Changelog](CHANGELOG.md) · [Credits](ATTRIBUTION.md) · [MIT license](LICENSE) · [Creator store](https://agensi.io/creators/naufalarif)

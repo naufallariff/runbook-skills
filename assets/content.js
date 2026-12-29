@@ -1,68 +1,67 @@
 window.RUNBOOK_CONTENT = {
   en: {
     skipLink: "Skip to content",
-    brandSub: "Agentic Guide",
-    searchPlaceholder: "Filter topics...",
-    activeSkillTitle: "Active Skill in Repo",
     copy: "Copy",
     copied: "Copied",
     scaleAll: "All",
-    scalePrototype: "Prototype",
+    scaleMvp: "MVP",
     scaleProduction: "Production",
     scaleTeam: "Team",
 
-    heroTitle: "Repository Structure and Initial Planning for Agentic AI",
-    heroLead:
-      "A practical reference for structuring folders, writing planning documents, defining rules, and packaging reusable skills before writing application code with AI coding agents.",
-    heroCtaPrimary: "Explore Repo Structure",
-    heroCtaSecondary: "Requirement Matrix",
-
-    navGroups: [
-      {
-        title: "Foundation",
-        items: [
-          { id: "overview", num: "01", label: "Overview" },
-          { id: "explorer", num: "02", label: "Repository Explorer" },
-          { id: "entrypoints", num: "03", label: "AGENTS.md & CLAUDE.md" }
-        ]
-      },
-      {
-        title: "Planning & Governance",
-        items: [
-          { id: "planning", num: "04", label: "Planning Sequence & DESIGN.md" },
-          { id: "overlaps", num: "05", label: "Concept Comparisons" },
-          { id: "skills", num: "06", label: "Reusable Skills" }
-        ]
-      },
-      {
-        title: "Standards & Shipping",
-        items: [
-          { id: "matrix", num: "07", label: "Mandatory vs Optional" },
-          { id: "deploy", num: "08", label: "GitHub Deployment" }
-        ]
-      }
+    lessons: [
+      { id: "explorer", label: "Repository layout", art: 0 },
+      { id: "planning", label: "Project planning", art: 2 },
+      { id: "matrix", label: "Requirements", art: 5 },
+      { id: "deploy", label: "GitHub deployment", art: 6 },
+      { id: "agentic", label: "Agentic management", art: 4 }
     ],
-
-    pillars: [
+    agenticTitle: "Agentic management",
+    agenticDesc: "Organize the workspace, delegate tasks and carry decisions across sessions.",
+    agentTopics: [
       {
-        num: "01",
-        title: "Entrypoint",
-        desc: "AGENTS.md at the repository root gives every AI agent an immediate map and read order."
+        "key": "architecture",
+        "label": "Architecture",
+        "title": "Where should each decision live?",
+        "steps": [
+          "Folders give the agent a map. Start with AGENTS.md for the reading order, docs/ for product decisions and .agents/ for project rules and workflows.",
+          "Skills package repeatable work. Put a trigger, steps and checks in skills/<domain>/<slug>/SKILL.md. Link examples and load them only when needed.",
+          "Configuration determines which tools can run. Document shared defaults, isolate local overrides and keep credentials out of version control. Check permissions in the host before delegating."
+        ],
+        "example": "Map this repo before editing. Identify the entry file, relevant skill and allowed tools. Report missing configuration without printing secrets."
       },
       {
-        num: "02",
-        title: "Planning Docs",
-        desc: "PRD, DESIGN.md, and Spec align scope, visuals, and technical contracts before coding."
+        "key": "orchestration",
+        "label": "Orchestration",
+        "title": "Who owns the final result?",
+        "steps": [
+          "The orchestrator keeps the goal and acceptance criteria. Split work only when a separate task has a clear output. Handle a small change directly.",
+          "Give each worker its input, allowed files, constraints, output and a way to check it. Run independent tasks together. Sequence tasks that change the same file.",
+          "Review the evidence, resolve conflicts and test the combined result. Hand back one decision and list any checks still missing."
+        ],
+        "example": "Goal — Fix a clipped icon at 320 px.\nBuilder — Edit styles.css only. Keep 44 px targets.\nReviewer — Check both themes at 320 and 900 px. Report failures without editing.\nLead — Compare the screenshots and rerun the affected checks."
       },
       {
-        num: "03",
-        title: "Governance",
-        desc: "Rules and Workflows inside .agents/ enforce safety boundaries and repeatable checks."
+        "key": "memory",
+        "label": "Context & memory",
+        "title": "How does a model remember a previous chat?",
+        "steps": [
+          "Training shapes the model’s weights. A standalone generation request has no automatic access to your chat archive. The model works with the context supplied for that turn.",
+          "The app can send recent messages, instructions, tool results and retrieved files. A context window has a token limit. Long threads may be shortened or summarized, losing details.",
+          "Across chats, a product may retrieve saved preferences or relevant history if enabled. Storage and recall are separate. For reliable handoffs, record decisions in a file and ask the next session to check it."
+        ],
+        "example": "Read docs/progress.md. Report the last verified change and its test. Quote the source. Flag anything missing before continuing."
       },
       {
-        num: "04",
-        title: "Reusable Skills",
-        desc: "Self-contained procedures in skills/ load only when triggered, keeping context lean."
+        "key": "vision",
+        "label": "Images & video",
+        "title": "How can a model interpret pixels?",
+        "steps": [
+          "A vision encoder converts image regions into numerical representations. One common approach splits the image into patches and encodes their positions. A multimodal model relates visual features to words.",
+          "Video systems can sample frames over time and may process audio separately. A short flash between sampled frames can disappear. Small labels and exact distances also need verification.",
+          "Send the whole screenshot for context and a crop for detail. Mark the target, provide the viewport or timestamps, and ask for visible evidence before a diagnosis."
+        ],
+        "example": "Compare the sidebar at 00:03 and 00:04. Inspect the right edge beside Modules. Describe any visible seam and distinguish it from your explanation. Request close-up frames if uncertain.",
+        "optional": true
       }
     ],
 
@@ -388,56 +387,12 @@ window.RUNBOOK_CONTENT = {
         "references/: deep domain guides loaded only for the specific subtask.",
         "scripts/ & templates/: deterministic helper scripts and starter blueprints."
       ],
-      sideTitle: "Active Skills in This Repo",
-      sidePath: "skills/design/orrerykit-ui-design & do-and-dos-desain",
-      sideBody:
-        "This repository ships two active design skills: orrerykit-ui-design (full art direction, references, scripts, and motion templates) and do-and-dos-desain (concise UI/UX guardrails)."
+      sideTitle: "Active Skills in This Repo"
     },
     skillsGallery: {
-      title: "Skills Gallery",
-      desc: "Browse skills by category. Select any card to view its installation commands or store page. Initial batch loads 16 items (4x4 grid) and expands on scroll.",
-      categories: [
-        { id: "all", label: "All" },
-        { id: "design", label: "Design" },
-        { id: "content", label: "Content" },
-        { id: "code", label: "Code" },
-        { id: "architecture", label: "Architecture" },
-        { id: "finance", label: "Finance" },
-        { id: "other", label: "Other" }
-      ],
-      repoLabel: "In Repo",
-      storeLabel: "Agensi.io Store",
-      downloadCta: "Download Guide",
-      storeCta: "Open on Agensi.io",
-      showingText: "Showing",
-      ofText: "of",
-      endText: "All skills in this view loaded.",
-      loadingText: "Scroll to load more skills",
       items: [
-        { slug: "orrerykit-ui-design", category: "design", source: "repo", path: "skills/design/orrerykit-ui-design", summary: "Art direction, responsive composition, motion choreography, and visual QA for web products." },
-        { slug: "do-and-dos-desain", category: "design", source: "repo", path: "skills/design/do-and-dos-desain", summary: "UI/UX guardrails: zero native controls or scrollbars, no badge spam, bento ratios, and reading hierarchy." },
-        { slug: "anti-ai-slop-ui", category: "design", source: "store", summary: "Audit interfaces for generic visual patterns, misleading metrics, duplicated navigation, and contrast gaps." },
-        { slug: "impeccable-ui-craft", category: "design", source: "store", summary: "Polish layout hierarchy, typography, spacing tokens, and micro-interactions across web and mobile screens." },
-        { slug: "cinematic-scroll-motion", category: "design", source: "store", summary: "Build reversible scroll-driven storytelling, sticky chapters, and reduced-motion fallbacks." },
-        { slug: "bahasa-marketing-copy", category: "content", source: "store", summary: "Write natural Indonesian marketing copy, landing pages, and campaign scripts without robotic phrasing." },
-        { slug: "seo-content-architect", category: "content", source: "store", summary: "Plan search-intent outlines, heading structures, metadata, and citable editorial passages." },
-        { slug: "humanizer-editorial", category: "content", source: "store", summary: "Refine AI-assisted drafts into direct, formal, human-sounding prose in English or Indonesian." },
-        { slug: "product-positioning-kit", category: "content", source: "store", summary: "Define ICP, core differentiators, pricing page messaging, and objection-handling copy." },
-        { slug: "atomic-delivery-code", category: "code", source: "store", summary: "Contract-first implementation in small vertical slices with targeted RED/GREEN verification." },
-        { slug: "clean-code-refactor", category: "code", source: "store", summary: "Reduce complexity, tighten error boundaries, and improve naming across TypeScript, Python, and Go." },
-        { slug: "e2e-playwright-patterns", category: "code", source: "store", summary: "Reliable end-to-end Playwright test suites with deterministic fixtures and visual regression checks." },
-        { slug: "web-perf-vitals", category: "code", source: "store", summary: "Diagnose and optimize LCP, INP, CLS, animation frame budgets, and memory leaks." },
-        { slug: "software-architecture-lead", category: "architecture", source: "store", summary: "Map module dependencies, compare trade-offs, and plan staged migrations with rollback criteria." },
-        { slug: "api-contract-design", category: "architecture", source: "store", summary: "Design consistent REST and GraphQL schemas, pagination, versioning, and RFC 9457 error details." },
-        { slug: "postgres-schema-craft", category: "architecture", source: "store", summary: "Model normalized tables, composite indexes, constraints, and query execution plan tuning." },
-        { slug: "cloudflare-workers-edge", category: "architecture", source: "store", summary: "Build and deploy edge APIs, Durable Objects, and framework apps on Cloudflare Workers." },
-        { slug: "founder-cashflow-model", category: "finance", source: "store", summary: "Weekly cashflow projections across payout delays, supplier terms, payroll, and fixed costs." },
-        { slug: "founder-pnl-clarity", category: "finance", source: "store", summary: "Translate monthly P&L, channel commissions, and unit economics into clear owner decisions." },
-        { slug: "pricing-strategy-lab", category: "finance", source: "store", summary: "Model price sensitivity ranges, channel margins, and tier ladders without promo dependency." },
-        { slug: "billing-stripe-ops", category: "finance", source: "store", summary: "Implement idempotent Stripe checkout, subscription lifecycles, webhooks, and reconciliation." },
-        { slug: "fresh-context-recovery", category: "other", source: "store", summary: "Rebuild exact task state from repository files and git history after agent context resets." },
-        { slug: "delegation-scope-gate", category: "other", source: "store", summary: "Assess whether a bounded task is ready for subagent delegation with clear acceptance gates." },
-        { slug: "security-audit-context", category: "other", source: "store", summary: "Map trust boundaries, secrets hygiene, and threat surfaces before vulnerability testing." }
+        { slug: "orrerykit-ui-design", topic: "build", use: "Build a responsive dashboard, plan transitions and check the result at several screen sizes.", path: "skills/design/orrerykit-ui-design", summary: "Art direction, responsive composition, motion choreography, and visual QA for web products." },
+        { slug: "do-and-dos-desain", topic: "review", use: "Review a finished screen for spacing, reading order and distracting decoration.", path: "skills/design/do-and-dos-desain", summary: "UI/UX guardrails: zero native controls or scrollbars, no badge spam, bento ratios, and reading hierarchy." },
       ]
     },
     skillExample: {
@@ -447,7 +402,7 @@ window.RUNBOOK_CONTENT = {
 
     matrixTitle: "Requirement & Optionality Matrix",
     matrixDesc:
-      "Not every project needs every document on day one. Filter by project scale to see which files are mandatory, recommended, or optional.",
+      "Choose a project stage to see which documents apply. Dimmed rows stay visible for comparison.",
     matrixHeaders: ["File / Directory", "Standard Location", "Requirement", "When to Use"],
     matrixRows: [
       {
@@ -455,7 +410,7 @@ window.RUNBOOK_CONTENT = {
         location: "Root (/AGENTS.md)",
         tierKey: "mandatory",
         tier: "Mandatory",
-        scales: ["prototype", "production", "team"],
+        scales: ["mvp", "production", "team"],
         when: "Every repository from day one. Single entrypoint for all AI agents."
       },
       {
@@ -463,7 +418,7 @@ window.RUNBOOK_CONTENT = {
         location: "docs/prd.md",
         tierKey: "mandatory",
         tier: "Mandatory",
-        scales: ["prototype", "production", "team"],
+        scales: ["mvp", "production", "team"],
         when: "Every new web or app project before writing application code."
       },
       {
@@ -487,7 +442,7 @@ window.RUNBOOK_CONTENT = {
         location: "docs/design.md or /DESIGN.md",
         tierKey: "recommended",
         tier: "Recommended",
-        scales: ["prototype", "production", "team"],
+        scales: ["mvp", "production", "team"],
         when: "Any project with a user interface (web, mobile, dashboard)."
       },
       {
@@ -503,7 +458,7 @@ window.RUNBOOK_CONTENT = {
         location: "docs/progress.md",
         tierKey: "recommended",
         tier: "Recommended",
-        scales: ["prototype", "production", "team"],
+        scales: ["mvp", "production", "team"],
         when: "Multi-session builds so agents resume accurately without re-scanning."
       },
       {
@@ -571,68 +526,67 @@ window.RUNBOOK_CONTENT = {
 
   id: {
     skipLink: "Langsung ke konten",
-    brandSub: "Panduan Agentic",
-    searchPlaceholder: "Cari topik...",
-    activeSkillTitle: "Skill Aktif di Repo",
     copy: "Salin",
     copied: "Tersalin",
     scaleAll: "Semua",
-    scalePrototype: "Prototipe",
+    scaleMvp: "MVP",
     scaleProduction: "Produksi",
     scaleTeam: "Tim",
 
-    heroTitle: "Struktur Repositori dan Perencanaan Awal di Era Agentic AI",
-    heroLead:
-      "Referensi ringkas dan terstruktur untuk menata folder proyek, menyusun dokumen perencanaan, menetapkan aturan kerja agen, dan mengelola skill reusable sebelum mulai menulis kode web atau aplikasi.",
-    heroCtaPrimary: "Jelajahi Struktur Repo",
-    heroCtaSecondary: "Matriks Kewajiban",
-
-    navGroups: [
-      {
-        title: "Fondasi",
-        items: [
-          { id: "overview", num: "01", label: "Ringkasan" },
-          { id: "explorer", num: "02", label: "Eksplorasi Repositori" },
-          { id: "entrypoints", num: "03", label: "AGENTS.md & CLAUDE.md" }
-        ]
-      },
-      {
-        title: "Perencanaan & Aturan",
-        items: [
-          { id: "planning", num: "04", label: "Alur Planning & DESIGN.md" },
-          { id: "overlaps", num: "05", label: "Perbandingan Istilah" },
-          { id: "skills", num: "06", label: "Konsep & Fungsi Skills" }
-        ]
-      },
-      {
-        title: "Standar & Deploy",
-        items: [
-          { id: "matrix", num: "07", label: "Wajib vs Opsional" },
-          { id: "deploy", num: "08", label: "Tahapan Deploy GitHub" }
-        ]
-      }
+    lessons: [
+      { id: "explorer", label: "Struktur repo", art: 0 },
+      { id: "planning", label: "Rencana proyek", art: 2 },
+      { id: "matrix", label: "Kebutuhan proyek", art: 5 },
+      { id: "deploy", label: "Rilis ke GitHub", art: 6 },
+      { id: "agentic", label: "Manajemen agentic", art: 4 }
     ],
-
-    pillars: [
+    agenticTitle: "Manajemen agentic",
+    agenticDesc: "Atur ruang kerja agen, bagi tugas, dan jaga konteks saat berganti sesi.",
+    agentTopics: [
       {
-        num: "01",
-        title: "Entrypoint",
-        desc: "AGENTS.md di root repositori memberi peta struktur dan urutan baca bagi setiap agen AI."
+        "key": "architecture",
+        "label": "Arsitektur",
+        "title": "Di mana setiap keputusan disimpan?",
+        "steps": [
+          "Folder memberi agen peta proyek. Mulai dari AGENTS.md untuk urutan baca, docs/ untuk keputusan produk, lalu .agents/ untuk aturan dan alur kerja.",
+          "Skill merangkum pekerjaan berulang. Tulis kapan skill dipakai, langkah kerja, dan cara memeriksa hasilnya di skills/<domain>/<slug>/SKILL.md. Tautkan contoh dan baca saat diperlukan.",
+          "Konfigurasi mengatur alat yang boleh dipakai. Dokumentasikan setelan bersama, pisahkan setelan lokal, dan simpan kredensial di luar Git. Periksa izin alat sebelum mendelegasikan tugas."
+        ],
+        "example": "Petakan repo ini sebelum mengubah file. Temukan panduan awal, skill terkait, dan alat yang diizinkan. Laporkan konfigurasi yang kurang tanpa menampilkan rahasia."
       },
       {
-        num: "02",
-        title: "Dokumen Planning",
-        desc: "PRD, DESIGN.md, dan Spec menyelaraskan ruang lingkup, visual, dan kontrak teknis sebelum coding."
+        "key": "orchestration",
+        "label": "Orkestrasi",
+        "title": "Siapa yang bertanggung jawab atas hasil akhir?",
+        "steps": [
+          "Orkestrator menjaga tujuan dan kriteria penerimaan. Delegasikan bagian yang hasilnya bisa diperiksa terpisah. Perubahan kecil bisa dikerjakan langsung.",
+          "Bekali tiap agen dengan masukan, batas file, aturan, hasil yang diminta, dan cara mengujinya. Pekerjaan independen bisa berjalan paralel. Urutkan perubahan yang menyentuh file yang sama.",
+          "Periksa bukti dari tiap agen, selesaikan konflik, lalu uji hasil gabungan. Sampaikan satu keputusan akhir dan sebutkan pemeriksaan yang masih tertunda."
+        ],
+        "example": "Tujuan — Perbaiki ikon terpotong pada lebar 320 px.\nPelaksana — Ubah styles.css saja. Pertahankan area sentuh 44 px.\nPeninjau — Cek dua tema di 320 dan 900 px. Laporkan masalah tanpa mengedit.\nKoordinator — Bandingkan tangkapan layar dan ulangi uji terkait."
       },
       {
-        num: "03",
-        title: "Tata Kelola",
-        desc: "Rules dan Workflow di dalam .agents/ menjaga batasan keamanan serta alur verifikasi."
+        "key": "memory",
+        "label": "Konteks & memori",
+        "title": "Kenapa AI seolah ingat percakapan sebelumnya?",
+        "steps": [
+          "Pelatihan membentuk bobot model. Satu permintaan mandiri tidak otomatis membawa arsip percakapanmu. Model menjawab berdasarkan konteks yang tersedia pada giliran itu.",
+          "Aplikasi bisa menyertakan pesan terbaru, instruksi, hasil alat, dan file yang diambil. Jendela konteks punya batas token. Percakapan panjang bisa dipangkas atau diringkas sehingga detail tertentu hilang.",
+          "Jika fitur memori aktif, aplikasi bisa mengambil preferensi tersimpan atau riwayat relevan dari percakapan lain. Pesan yang tersimpan belum tentu ikut dibaca. Catat keputusan penting di file agar sesi berikutnya bisa memeriksanya."
+        ],
+        "example": "Baca docs/progress.md. Sebutkan perubahan terakhir yang sudah diuji dan hasilnya. Kutip sumbernya. Tandai informasi yang belum ada sebelum melanjutkan."
       },
       {
-        num: "04",
-        title: "Skills Modular",
-        desc: "Prosedur reusable di folder skills/ hanya dimuat saat relevan sehingga konteks tetap efisien."
+        "key": "vision",
+        "label": "Gambar & video",
+        "title": "Bagaimana model memahami piksel?",
+        "steps": [
+          "Pemroses visual mengubah bagian gambar menjadi representasi numerik. Salah satu teknik membagi gambar menjadi petak kecil dan menyandikan posisinya. Model multimodal menghubungkan ciri visual dengan kata.",
+          "Sistem video bisa mengambil sampel bingkai dari beberapa titik waktu dan memproses audio secara terpisah. Kilatan singkat di antara dua sampel bisa terlewat. Tulisan kecil dan jarak presisi juga perlu diperiksa.",
+          "Kirim gambar utuh untuk konteks dan potongan dekat untuk detail. Tandai target, sebutkan ukuran layar atau waktu kejadian, lalu minta bukti visual sebelum diagnosis."
+        ],
+        "example": "Bandingkan sidebar di 00:03 dan 00:04. Periksa tepi kanan di samping Modul. Jelaskan celah yang terlihat dan pisahkan dari dugaan penyebabnya. Minta gambar jarak dekat bila kurang jelas.",
+        "optional": true
       }
     ],
 
@@ -681,7 +635,7 @@ window.RUNBOOK_CONTENT = {
         label: "rules.md",
         indent: true,
         tierKey: "recommended",
-        tier: "Direkomendasikan",
+        tier: "Disarankan",
         location: ".agents/rules.md",
         aliases: "constitution.md, guardrails.md",
         audience: "Agen AI pada setiap perubahan kode",
@@ -695,7 +649,7 @@ window.RUNBOOK_CONTENT = {
         label: "workflow.md",
         indent: true,
         tierKey: "recommended",
-        tier: "Direkomendasikan",
+        tier: "Disarankan",
         location: ".agents/workflow.md",
         aliases: "runbook.md, playbook.md",
         audience: "Agen AI saat menjalankan tugas bertahap",
@@ -724,7 +678,7 @@ window.RUNBOOK_CONTENT = {
         label: "design.md",
         indent: true,
         tierKey: "recommended",
-        tier: "Direkomendasikan (Proyek UI)",
+        tier: "Disarankan (Proyek UI)",
         location: "docs/design.md (atau /DESIGN.md di root)",
         aliases: "DESIGN.md, spesifikasi token UI & motion",
         audience: "Frontend engineer & agen pembuat UI",
@@ -738,7 +692,7 @@ window.RUNBOOK_CONTENT = {
         label: "spec.md",
         indent: true,
         tierKey: "recommended",
-        tier: "Direkomendasikan",
+        tier: "Disarankan",
         location: "docs/spec.md",
         aliases: "SRS, dokumen desain teknis, architecture.md",
         audience: "Engineer & agen implementasi",
@@ -752,7 +706,7 @@ window.RUNBOOK_CONTENT = {
         label: "progress.md",
         indent: true,
         tierKey: "recommended",
-        tier: "Direkomendasikan",
+        tier: "Disarankan",
         location: "docs/progress.md",
         aliases: "roadmap.md, tasks.md, status.md",
         audience: "Developer & agen saat melanjutkan sesi baru",
@@ -957,56 +911,12 @@ window.RUNBOOK_CONTENT = {
         "references/: panduan mendalam yang hanya dibuka untuk subtugas terkait.",
         "scripts/ & templates/: skrip deterministik dan templat siap pakai."
       ],
-      sideTitle: "Skill Aktif di Repositori Ini",
-      sidePath: "skills/design/orrerykit-ui-design & do-and-dos-desain",
-      sideBody:
-        "Repositori ini memuat dua skill desain aktif: orrerykit-ui-design (arahan visual, referensi, skrip, dan templat motion) serta do-and-dos-desain (aturan inti UI/UX)."
+      sideTitle: "Skill Aktif di Repositori Ini"
     },
     skillsGallery: {
-      title: "Galeri Skills",
-      desc: "Filter skill berdasarkan kategori. Klik kartu mana saja untuk melihat cara unduh atau halaman katalognya. Batch awal memuat 16 item (grid 4x4) lalu bertambah otomatis saat di-scroll.",
-      categories: [
-        { id: "all", label: "Semua" },
-        { id: "design", label: "Design" },
-        { id: "content", label: "Content" },
-        { id: "code", label: "Code" },
-        { id: "architecture", label: "Architecture" },
-        { id: "finance", label: "Finance" },
-        { id: "other", label: "Lainnya" }
-      ],
-      repoLabel: "Di Repo",
-      storeLabel: "Katalog Agensi.io",
-      downloadCta: "Cara Unduh",
-      storeCta: "Buka di Agensi.io",
-      showingText: "Menampilkan",
-      ofText: "dari",
-      endText: "Semua skill pada kategori ini sudah ditampilkan.",
-      loadingText: "Scroll ke bawah untuk memuat skill lainnya",
       items: [
-        { slug: "orrerykit-ui-design", category: "design", source: "repo", path: "skills/design/orrerykit-ui-design", summary: "Arahan visual, komposisi responsif, koreografi motion, dan QA antarmuka untuk produk web." },
-        { slug: "do-and-dos-desain", category: "design", source: "repo", path: "skills/design/do-and-dos-desain", summary: "Aturan inti UI/UX: tanpa scrollbar atau kontrol native, tanpa badge berlebih, rasio bento, dan hierarki baca." },
-        { slug: "anti-ai-slop-ui", category: "design", source: "store", summary: "Audit antarmuka terhadap pola generik, metrik palsu, navigasi ganda, dan masalah kontras." },
-        { slug: "impeccable-ui-craft", category: "design", source: "store", summary: "Penyempurnaan hierarki layout, tipografi, skala jarak, dan interaksi mikro web serta mobile." },
-        { slug: "cinematic-scroll-motion", category: "design", source: "store", summary: "Animasi berbasis scroll yang reversibel, bab sticky, dan fallback reduced-motion." },
-        { slug: "bahasa-marketing-copy", category: "content", source: "store", summary: "Menulis copy pemasaran, landing page, dan naskah kampanye berbahasa Indonesia secara natural." },
-        { slug: "seo-content-architect", category: "content", source: "store", summary: "Menyusun kerangka artikel SEO berbasis search intent, struktur heading, dan metadata." },
-        { slug: "humanizer-editorial", category: "content", source: "store", summary: "Menyunting draf bantuan AI agar formal, ringkas, dan mengalir alami tanpa gaya robotik." },
-        { slug: "product-positioning-kit", category: "content", source: "store", summary: "Merumuskan ICP, diferensiasi produk, pesan halaman harga, dan argumen nilai utama." },
-        { slug: "atomic-delivery-code", category: "code", source: "store", summary: "Implementasi berbasis kontrak dalam potongan vertikal kecil dengan verifikasi tes terarah." },
-        { slug: "clean-code-refactor", category: "code", source: "store", summary: "Menyederhanakan kompleksitas, merapikan error handling, dan menjaga keterbacaan kode." },
-        { slug: "e2e-playwright-patterns", category: "code", source: "store", summary: "Pengujian end-to-end Playwright yang stabil dengan fixture deterministik dan cek visual." },
-        { slug: "web-perf-vitals", category: "code", source: "store", summary: "Audit dan optimasi LCP, INP, CLS, anggaran frame animasi, serta kebocoran memori." },
-        { slug: "software-architecture-lead", category: "architecture", source: "store", summary: "Pemetaan dependensi modul, perbandingan desain, dan rencana migrasi bertahap dengan rollback." },
-        { slug: "api-contract-design", category: "architecture", source: "store", summary: "Perancangan kontrak REST dan GraphQL, paginasi, versioning, dan format error RFC 9457." },
-        { slug: "postgres-schema-craft", category: "architecture", source: "store", summary: "Desain tabel PostgreSQL, indeks komposit, constraint, dan analisis rencana eksekusi query." },
-        { slug: "cloudflare-workers-edge", category: "architecture", source: "store", summary: "Membangun dan men-deploy API edge, Durable Objects, dan web app di Cloudflare Workers." },
-        { slug: "founder-cashflow-model", category: "finance", source: "store", summary: "Proyeksi arus kas mingguan berdasarkan jeda pencairan kanal, jatuh tempo supplier, dan biaya tetap." },
-        { slug: "founder-pnl-clarity", category: "finance", source: "store", summary: "Membaca laporan laba rugi bulanan, komisi platform, dan margin secara jelas bagi pemilik usaha." },
-        { slug: "pricing-strategy-lab", category: "finance", source: "store", summary: "Menentukan rentang harga jual per kanal berdasarkan margin dan sensitivitas pembeli." },
-        { slug: "billing-stripe-ops", category: "finance", source: "store", summary: "Implementasi checkout Stripe idempoten, siklus langganan, webhook, dan rekonsiliasi." },
-        { slug: "fresh-context-recovery", category: "other", source: "store", summary: "Memulihkan status tugas secara akurat dari file repositori dan riwayat git di sesi baru." },
-        { slug: "delegation-scope-gate", category: "other", source: "store", summary: "Menilai kelayakan delegasi tugas terbatas ke subagent lengkap dengan kriteria verifikasi." },
-        { slug: "security-audit-context", category: "other", source: "store", summary: "Memetakan batas kepercayaan, kebersihan rahasia, dan permukaan ancaman sebelum uji keamanan." }
+        { slug: "orrerykit-ui-design", topic: "build", use: "Rancang dasbor responsif, atur transisi, lalu periksa hasilnya di beberapa ukuran layar.", path: "skills/design/orrerykit-ui-design", summary: "Arahan visual, komposisi responsif, koreografi motion, dan QA antarmuka untuk produk web." },
+        { slug: "do-and-dos-desain", topic: "review", use: "Periksa jarak, urutan baca, dan dekorasi yang mengganggu pada layar yang sudah dibuat.", path: "skills/design/do-and-dos-desain", summary: "Aturan inti UI/UX: tanpa scrollbar atau kontrol native, tanpa badge berlebih, rasio bento, dan hierarki baca." },
       ]
     },
     skillExample: {
@@ -1016,7 +926,7 @@ window.RUNBOOK_CONTENT = {
 
     matrixTitle: "Matriks Tingkat Kewajiban & Opsionalitas",
     matrixDesc:
-      "Tidak semua proyek membutuhkan seluruh file sejak hari pertama. Filter berdasarkan skala proyek untuk menentukan mana yang wajib, direkomendasikan, atau opsional.",
+      "Pilih tahap proyek untuk melihat dokumen yang dipakai. Baris redup tetap terlihat agar mudah dibandingkan.",
     matrixHeaders: ["File / Folder", "Lokasi Standar", "Kewajiban", "Kapan Digunakan"],
     matrixRows: [
       {
@@ -1024,7 +934,7 @@ window.RUNBOOK_CONTENT = {
         location: "Root (/AGENTS.md)",
         tierKey: "mandatory",
         tier: "Wajib",
-        scales: ["prototype", "production", "team"],
+        scales: ["mvp", "production", "team"],
         when: "Setiap repositori sejak hari pertama sebagai pintu masuk semua agen AI."
       },
       {
@@ -1032,14 +942,14 @@ window.RUNBOOK_CONTENT = {
         location: "docs/prd.md",
         tierKey: "mandatory",
         tier: "Wajib",
-        scales: ["prototype", "production", "team"],
+        scales: ["mvp", "production", "team"],
         when: "Setiap proyek web atau aplikasi baru sebelum menulis kode."
       },
       {
         file: ".agents/rules.md",
         location: ".agents/rules.md",
         tierKey: "recommended",
-        tier: "Direkomendasikan",
+        tier: "Disarankan",
         scales: ["production", "team"],
         when: "Aplikasi produksi atau repo dengan aturan keamanan dan arsitektur ketat."
       },
@@ -1047,7 +957,7 @@ window.RUNBOOK_CONTENT = {
         file: ".agents/workflow.md",
         location: ".agents/workflow.md",
         tierKey: "recommended",
-        tier: "Direkomendasikan",
+        tier: "Disarankan",
         scales: ["production", "team"],
         when: "Proyek dengan alur uji, review, dan deploy yang berulang."
       },
@@ -1055,15 +965,15 @@ window.RUNBOOK_CONTENT = {
         file: "docs/design.md",
         location: "docs/design.md atau /DESIGN.md",
         tierKey: "recommended",
-        tier: "Direkomendasikan",
-        scales: ["prototype", "production", "team"],
+        tier: "Disarankan",
+        scales: ["mvp", "production", "team"],
         when: "Semua proyek yang memiliki antarmuka pengguna (web, mobile, dashboard)."
       },
       {
         file: "docs/spec.md",
         location: "docs/spec.md",
         tierKey: "recommended",
-        tier: "Direkomendasikan",
+        tier: "Disarankan",
         scales: ["production", "team"],
         when: "Aplikasi dengan basis data, API, autentikasi, atau state kompleks."
       },
@@ -1071,8 +981,8 @@ window.RUNBOOK_CONTENT = {
         file: "docs/progress.md",
         location: "docs/progress.md",
         tierKey: "recommended",
-        tier: "Direkomendasikan",
-        scales: ["prototype", "production", "team"],
+        tier: "Disarankan",
+        scales: ["mvp", "production", "team"],
         when: "Pengerjaan lintas sesi agar agen langsung memahami progres terakhir."
       },
       {

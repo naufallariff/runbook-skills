@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" stroke="#201c32" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="#fffaf0">
+<style>svg[id]{display:none}svg:target{display:block}</style>
+<defs>
+  <path id="spark" d="M0-15Q2-2 12 0Q2 2 0 15Q-2 2-12 0Q-2-2 0-15Z"/>
+  <path id="burst" d="M0-22 7-8 23-6 12 5 15 21 0 14-15 21-12 5-23-6-7-8Z"/>
+  <g id="paper">
+    <path d="M-31-38H15L30-23V38H-31Z"/>
+    <path d="M15-38V-23H30" fill="#b6a9fa"/>
+    <path d="M-19-10H16M-19 1H8M-19 12H15M-19 23H0" fill="none"/>
+  </g>
+</defs>
+<svg id="hero" viewBox="0 0 410 340">
+  <ellipse cx="215" cy="303" rx="145" ry="15" fill="#403279" opacity=".17" stroke="none"/>
+  <path d="M21 257C-32 184 375 60 396 116S99 305 44 280" stroke="#fff" stroke-width="2.5" fill="none" stroke-dasharray="7 8"/>
+  <path d="M57 144c-33-39 12-73 42-48 19 16-3 32-16 13-22-32 15-61 41-63" stroke="#352b5d" stroke-width="2" fill="none" stroke-dasharray="5 7"/>
+  <use xlink:href="#burst" transform="translate(53 165) rotate(-17) scale(.94)" fill="#ffdc58"/>
+  <use xlink:href="#spark" transform="translate(369 76) rotate(12) scale(1.3)" fill="#fff"/>
+  <use xlink:href="#spark" transform="translate(330 45) scale(.72)" fill="#ffda55"/>
+  <use xlink:href="#spark" transform="translate(55 265) rotate(-9)" fill="#fff"/>
+  <use xlink:href="#spark" transform="translate(356 272)" fill="#ffcf50"/>
+  <path d="M80 58 67 48m34 1-6-20M376 209l18-7m-22 25 14 5" fill="none" stroke-width="4"/>
+  <g transform="rotate(7 219 170)" stroke-width="3.5">
+    <path d="M156 291q-8-89 16-103h99q46 9 39 95l-21 16z" fill="#ff9558"/>
+    <path d="M148 172Q99 52 210 34q134-14 126 104" fill="none" stroke-width="19"/>
+    <path d="M148 172Q99 52 210 34q134-14 126 104" fill="none" stroke="#ffb340" stroke-width="11"/>
+    <rect x="101" y="112" rx="19" width="49" height="71" fill="#ffb641"/>
+    <rect x="120" y="103" rx="17" width="44" height="89" fill="#403953"/>
+    <rect x="139" y="58" width="188" height="155" rx="68"/>
+    <path d="M302 81q19 39-3 82-15 35-105 32 21 20 76 13 49-6 53-60 3-51-21-67" fill="#e7dcfa" stroke="none"/>
+    <rect x="148" y="98" width="146" height="91" rx="43" fill="#29243e"/>
+    <path d="M160 134q8-25 38-25h41" stroke="#504660" fill="none" stroke-width="6"/>
+    <path d="M177 146q6-23 17-3m45 0q8-23 17-1" fill="none" stroke="#fffced" stroke-width="6"/>
+    <path d="M207 154q10 15 19-1" fill="none" stroke="#fffced" stroke-width="4"/>
+    <path d="M177 160h9m61-2h9" stroke="#ff9aab" stroke-width="7"/>
+    <path d="M150 99q5-62 81-60 68 1 81 53-86-18-162 7Z" fill="#ffcb4b"/>
+    <path d="M222 40q-34 13-33 45M222 40q26 10 35 42" fill="none" stroke-width="2"/>
+    <ellipse cx="223" cy="39" rx="11" ry="6" fill="#ff8059"/>
+    <path d="M253 91Q147 126 98 112q-11-4 1-14 40-31 154-7Z" fill="#ff8d5c"/>
+    <path d="M104 103q31-17 84-15" stroke="#ffcf64" fill="none" stroke-width="5"/>
+    <rect x="297" y="99" width="43" height="96" rx="20" fill="#423951"/>
+    <rect x="312" y="106" width="45" height="80" rx="21" fill="#ffbd48"/>
+    <rect x="325" y="119" width="24" height="52" rx="12" fill="#ff8653"/>
+    <path d="M328 190q5 35-29 45" fill="none"/>
+  </g>
+  <g transform="rotate(-6 165 250)" stroke-width="3.4">
+    <path d="M94 192q50-17 93 18 44-26 95-9l-5 77-98 22-89-25Z"/>
+    <path d="M109 196q49-6 77 20 31-18 78-14" fill="none" stroke-width="1.8"/>
+    <path d="M183 214q-39-27-102-16l17 93q55-7 85 17 42-13 99-1l9-101q-62-14-108 8Z" fill="#7bdcde"/>
+    <path d="M174 211l2 93 14 2 3-96Z" fill="#419dc9"/>
+    <path d="M199 299q27-11 74 0l9-86" fill="none" stroke="#4cb3c8" stroke-width="6"/>
+    <path d="M221 202v42l11-10 10 8 1-43z" fill="#ff745d"/>
+    <path d="m124 227-12 10 13 11m22-16 10 11-11 10m-7-30-9 34" stroke-width="4" fill="none"/>
+    <path d="M89 231c-36 1-26 60 6 54 19-5 12-26 7-33 5-10-4-23-13-21Z"/>
+    <path d="M99 250q-6-6-12-4m18 19q-9-6-15-4" fill="none" stroke-width="2.5"/>
+    <path d="M294 245c27 14 12 56-20 52-17-3-20-18-15-26-1-16 19-35 35-26Z"/>
+    <path d="M269 252q-4 8 3 12m-13 8q2-7 10-8" fill="none" stroke-width="2.5"/>
+  </g>
+</svg>
+<svg id="cup" viewBox="0 0 140 116">
+  <g transform="rotate(12 70 60)">
+    <path d="M41 25H21q3 31 31 32m43-32h22q-3 31-31 32" fill="none" stroke-width="10"/>
+    <path d="M41 25H21q3 31 31 32m43-32h22q-3 31-31 32" fill="none" stroke="#ffe378" stroke-width="5"/>
+    <path d="M40 16h57q-2 44-22 50v14l14 7v9H49v-9l14-7V66Q42 56 40 16Z" fill="#ffce42"/>
+    <path d="M47 24q4 26 12 30" stroke="#fff7d7" stroke-width="5" fill="none"/>
+    <path d="M86 24q-3 26-12 35" stroke="#f69b38" stroke-width="6" fill="none"/>
+    <rect x="36" y="10" width="65" height="11" rx="5" fill="#ffea92"/>
+    <use xlink:href="#burst" transform="translate(69 40) scale(.5)" stroke-width="4"/>
+    <path d="M47 88h45l4 14H43z" fill="#514468"/>
+    <path d="M61 95h16" stroke="#ffd55b" stroke-width="5"/>
+  </g>
+  <use xlink:href="#spark" transform="translate(16 66) scale(.75)"/>
+  <use xlink:href="#spark" transform="translate(117 82)"/>
+</svg>
+<svg id="art0" viewBox="0 0 132 108">
+  <g transform="rotate(-12 62 57)">
+    <path d="M14 80V22q0-8 9-8h25l9 12h49q7 0 7 8v55H22q-8 0-8-9Z" fill="#ff9256"/>
+    <use xlink:href="#paper" transform="translate(68 56) rotate(21) scale(.92)"/>
+    <path d="m15 82 8-35q1-6 8-6h85q6 0 5 7l-9 35q-1 6-9 6H22q-8 0-7-7Z" fill="#ffda55"/>
+    <path d="M32 48h39" stroke="white" stroke-width="4"/>
+    <path d="m57 59-8 7 7 7m23-14 7 7-9 7m-6-18-9 23" stroke-width="3.6" fill="none"/>
+  </g>
+  <use xlink:href="#spark" transform="translate(113 79) scale(.96)"/>
+</svg>
+<svg id="art1" viewBox="0 0 132 108">
+  <g transform="rotate(10 64 51)">
+    <rect x="19" y="17" width="89" height="73" rx="12" fill="#8b7be4"/>
+    <rect x="24" y="12" width="89" height="73" rx="12" fill="#fef8ed"/>
+    <path d="M25 35h87V24q0-12-12-12H36q-12 0-12 12Z" fill="#b9a6ff"/>
+    <path d="M37 24h.3m9 0h.3m9 0h.3" stroke-width="5"/>
+    <path d="m41 47 11 10-11 10m20 0h15" stroke-width="4" fill="none"/>
+  </g>
+  <use xlink:href="#burst" transform="translate(96 78) rotate(10) scale(.95)" fill="#ffda4c"/>
+  <use xlink:href="#spark" transform="translate(16 30) scale(.76)"/>
+</svg>
+<svg id="art2" viewBox="0 0 132 108">
+  <g transform="rotate(-10 62 54)">
+    <rect x="21" y="13" width="68" height="83" rx="9" fill="#fc8967"/>
+    <use xlink:href="#paper" transform="translate(58 52) scale(.96)"/>
+    <rect x="40" y="8" width="34" height="14" rx="5" fill="#83ded3"/>
+  </g>
+  <g transform="rotate(29 93 56)">
+    <path d="M83 27q0-10 10-10t10 10v53L93 97 83 80Z" fill="#ffcd4b"/>
+    <path d="M83 34V24q0-7 10-7t10 7v10z" fill="#ff94af"/>
+    <path d="M83 80h20L93 97Z"/>
+    <path d="M93 36v42m-3 13h6"/>
+  </g>
+  <use xlink:href="#spark" transform="translate(19 88) scale(.7)"/>
+</svg>
+<svg id="art3" viewBox="0 0 132 108"><use xlink:href="#paper" transform="translate(45 56) rotate(-12)" fill="#ffde78"/><use xlink:href="#paper" transform="translate(85 56) rotate(10)"/></svg>
+<svg id="art4" viewBox="0 0 132 108"><use xlink:href="#burst" transform="translate(64 53) rotate(10) scale(1.75)" fill="#ffce4a"/><use xlink:href="#spark" transform="translate(108 19)"/></svg>
+<svg id="art5" viewBox="0 0 132 108"><use xlink:href="#paper" transform="translate(66 54) rotate(10)"/><circle cx="91" cy="70" r="19" fill="#7ce4c3"/><path d="m83 70 6 6 11-13" fill="none"/></svg>
+<svg id="art6" viewBox="0 0 132 108"><path d="m17 43 101-29-43 82-17-30-41-23Z" fill="#fef7ed"/><path d="m118 14-60 52-8 22 20-5-12-17Z" fill="#afa2fc"/><use xlink:href="#spark" transform="translate(30 77)"/></svg>
+</svg>

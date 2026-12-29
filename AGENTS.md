@@ -13,9 +13,10 @@ Root entrypoint for AI coding agents working in `runbook-skills`. Read this file
 ```text
 runbook-skills/
 ├── AGENTS.md                 # Root agent entrypoint (this file)
-├── README.md                 # Public overview, architecture map, and setup
-├── index.html                # Static learning platform (EN / ID, GitHub Pages ready)
-├── assets/                   # Brand logo, favicon, stylesheets, and client scripts
+├── README.md                 # Public overview and shared installation example
+├── index.html                # Bilingual Runbook Skills dashboard
+├── pages/                    # Seven legacy links to five modules and the gallery
+├── assets/                   # Book mark, wordmark, illustrations, styles and scripts
 ├── .agents/
 │   ├── context.md            # Short session bootstrap context
 │   ├── rules.md              # Non-negotiable engineering and writing constraints
@@ -27,9 +28,8 @@ runbook-skills/
 │   └── progress.md           # Milestones, active tasks, and release checklist
 ├── skills/
 │   └── design/
-│       ├── orrerykit-ui-design/
-│       └── do-and-dos-desain/
-├── scripts/                  # Dependency-free skill validator and tests
+│       └── <slug>/           # Each package includes SKILL.md
+├── scripts/                  # Dashboard tests and dependency-free skill validator
 ├── .github/workflows/        # CI validation and GitHub Pages deployment
 └── archive/                  # Git-ignored local archive of retired skills
 ```
@@ -41,4 +41,10 @@ runbook-skills/
 3. **Documentation parity**: Keep `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `ATTRIBUTION.md`, and `docs/progress.md` synchronized with the actual source tree.
 4. **Learning site integrity**: The static learning platform (`index.html`, `assets/styles.css`, `assets/app.js`, `assets/content.js`) must remain zero-dependency, bilingual (English default, Indonesian toggle), formal and concise, and accessible under `prefers-reduced-motion`.
 5. **Security and hygiene**: Never commit secrets, tokens, personal home paths, or private credentials. Scope Git commands with `git -C <repo>` and use concise Conventional Commits without AI co-author trailers.
-6. **Verification**: Validate changes with `node --test scripts/validate-skills.test.mjs` and `node scripts/validate-skills.mjs` when Node.js 22+ is available, and manually inspect the diff before pushing.
+6. **Verification**: Validate changes with `node --test scripts/dashboard.test.mjs scripts/validate-skills.test.mjs` and `node scripts/validate-skills.mjs` when Node.js 22+ is available, and manually inspect the diff before pushing.
+
+## Dashboard changes
+
+Keep the smiling book consistent across the header, browser tab and README. The header contains the brand, search, language and theme controls. Home, Modules and Saved belong to the floating rail and mobile dock. Anchor GitHub and the creator store at lower left on desktop only. Keep the mobile dock centered with three destinations. Preserve keyboard search, removable recent destinations and reduced-motion language changes. Register local design packages in both locales and keep one shared installation example in the README.
+
+Use [the design guide](docs/design.md) to select the presentation for each lesson. Preserve the hash routes, copyable examples and explicit completion. Check both languages, both palettes, reduced motion and keyboard focus. Record the acceptance contract before modifying behavior.

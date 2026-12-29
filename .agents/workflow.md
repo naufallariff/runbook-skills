@@ -25,12 +25,14 @@ Standard execution loop for planning, building, verifying, and shipping changes 
 1. Inspect `git -C runbook-skills status -s` and `git -C runbook-skills diff --stat`.
 2. Run skill validation when Node.js 22+ is available:
    ```sh
-   node --test scripts/validate-skills.test.mjs
+   node --test scripts/dashboard.test.mjs scripts/validate-skills.test.mjs
    node scripts/validate-skills.mjs
    ```
-3. Check the learning platform locally in a browser across desktop (`1440px`), tablet (`900px`), and mobile (`375px`), verifying both EN and ID modes and keyboard navigation.
+3. Check 1920, 1440, 900, 375 and 320 px in EN and ID, both themes and reduced motion. Check the continuous rail, moving dot, desktop-only links and centered three-item mobile dock. Test search hover, typo correction, arrow keys, instant Enter, recent removal, dismissal, focus return and empty results. Verify language changes retain selection.
+4. Confirm the catalog matches the local design directories in both languages. With extra in-memory entries, confirm Home stays bounded and the selected package has the only install command.
+5. Check all five modules, the independent gallery with search and filters, and all seven legacy URLs. For the requirements table, expect 10, 4, 8 and 10 active rows in All, MVP, Production and Team. Verify that ten rows stay visible and progress changes only by explicit action.
 
-## Phase 5 — Release & Deploy
+## Phase 5 — Release & Deploy (only with explicit authorization)
 
 1. Commit with Conventional Commits (`feat:`, `docs:`, `fix:`, `chore:`).
 2. Push to `origin main` (`https://github.com/naufallariff/runbook-skills`).
