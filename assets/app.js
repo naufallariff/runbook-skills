@@ -157,20 +157,41 @@ function dashboard() {
   };
 
   // Keep the moving highlight separate from the links and their focus rings.
-  function positionNav() {
+  let navPos = null;
+  function positionNav(wave = false) {
     const current = $('nav [aria-current]');
     const marker = $('nav .indicator');
     if (!current || !marker) return;
-    marker.style.width = current.offsetWidth+'px';
-    marker.style.height = current.offsetHeight+'px';
-    marker.style.transform = `translate(${current.offsetLeft}px,${current.offsetTop}px)`;
+    const isDesktop = !phone.matches;
+    const bulge = isDesktop && current.hash === '#modules' ? 9 : 0;
+    const x = current.offsetLeft + bulge;
+    const y = current.offsetTop;
+    marker.style.width = current.offsetWidth + 'px';
+    marker.style.height = current.offsetHeight + 'px';
+    const nextTransform = `translate(${x}px,${y}px)`;
+    if (wave && isDesktop && navPos && (navPos.x !== x || navPos.y !== y) && marker.animate && !reduced.matches) {
+      const midY = (navPos.y + y) / 2;
+      const peakX = current.offsetLeft + 10;
+      const midX = (navPos.x === x) ? peakX : Math.max(navPos.x, x) + 2;
+      marker.style.transition = 'none';
+      marker.style.transform = nextTransform;
+      const anim = marker.animate([
+        { transform: `translate(${navPos.x}px,${navPos.y}px)` },
+        { transform: `translate(${midX}px,${midY}px)`, offset: 0.5 },
+        { transform: nextTransform }
+      ], { duration: 420, easing: 'cubic-bezier(.22,.79,.23,1.08)' });
+      anim.finished.then(() => { marker.style.transition = ''; }, () => { marker.style.transition = ''; });
+    } else {
+      marker.style.transform = nextTransform;
+    }
+    navPos = { x, y };
   }
   function selectNav(page) {
     for (const link of document.querySelectorAll('nav a')) {
       if (link.hash === '#'+page) link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     }
-    positionNav();
+    positionNav(true);
   }
 
   // Each snapshot is a complete palette. An interrupted reveal cannot restore an old choice.

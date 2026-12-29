@@ -88,7 +88,7 @@ header {padding:16px clamp(18px,1.6vw,30px);justify-content:space-between;gap:12
 [data-save] {background:var(--paper);width:2.5rem;height:2.5rem}
 .lesson [data-save] {position:absolute;top:12px;right:12px;background:#ffffff91}
 [data-save][aria-pressed=true] .icon {fill:currentColor}
-.refs {background:var(--panel);padding:var(--pad);display:flex;flex-direction:column;gap:.5rem}
+.refs {background:var(--panel);padding:calc(var(--pad) + 4px) calc(var(--pad) + 6px);display:flex;flex-direction:column;gap:.5rem}
 .repo-links {grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px var(--gap)}
 .repo-links>.row {grid-column:1/-1}
 .repo-links .row a {padding:0 16px;background:var(--mint);color:var(--card-ink);gap:6px;white-space:nowrap;border-radius:22px}
@@ -97,7 +97,7 @@ header {padding:16px clamp(18px,1.6vw,30px);justify-content:space-between;gap:12
   .path,.refs {min-height:290px}
   .repo-links {align-self:end}
 }
-.repo-links>a {background:var(--panel);padding:20px 24px;justify-content:start;gap:16px;border-radius:var(--radius);text-align:left;overflow-wrap:anywhere}
+.repo-links>a {background:var(--panel);padding:24px 30px;justify-content:start;gap:16px;border-radius:var(--radius);text-align:left;overflow-wrap:anywhere}
 .repo-links>a span:first-child {color:var(--card-ink);display:grid;place-items:center;border-radius:16px;flex:none;width:48px;height:48px}
 .repo-links>a>.icon {margin-left:auto}
 .repo-links small {display:block;color:var(--muted);font-weight:450;font-size:.92rem;margin-top:4px}
@@ -485,8 +485,8 @@ header {position:relative;z-index:5;transition:box-shadow var(--ease)}
   .rail nav,.external {flex-direction:column}
   .rail nav {background:transparent}
   .rail-shape {display:block;top:0;left:0;width:calc(100% + 12px);height:100%}
-  .indicator::before {top:calc(50% - 3px);left:-4px}
-  .rail nav a[href="#modules"] {translate:6px 0}
+  .rail nav a {translate:-5px 0}
+  .indicator::before {top:calc(50% - 3px);left:auto;right:2px}
   .external {position:absolute;bottom:var(--gutter)}
   .brand {font-size:1.56rem}
 }
